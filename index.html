@@ -558,12 +558,8 @@
       </marquee>
       <div class="datetime"></div>
 
-      <!-- ASESMEN KELAS XII -->
-      <div class="jadwal">
-        <div class="content" style="display:block;">
-          <button onclick="openExam(KELAS_XII_URL, false, true)" class="btn">Buka Asesmen Kelas XII</button>
-        </div>
-      </div>
+      <!-- ASESMEN KELAS XII: diisi otomatis dari kelas_xii.json (disalin dari halaman sekolah) -->
+      <div id="kelasXIIList"></div>
 
       <!-- DESKRIPSI -->
       <div class="footer-desc">
@@ -759,7 +755,62 @@
   const KELAS_XII_URL = 'https://l483x4m.smaksw.sch.id/kelas_xii.html?key=AksesKhususGoogleSites2026';
   function openKelasXII(btn) {
     switchTab('kelasXIITab', btn);
-    openExam(KELAS_XII_URL, false, true);
+  }
+
+  /* DAFTAR SOAL KELAS XII (sinkron otomatis)
+     GitHub menyalin daftar soal dari halaman sekolah ke kelas_xii.json tiap ±15 menit.
+     Daftar di bawah hanya cadangan jika kelas_xii.json belum ada / gagal dimuat. */
+  const KELAS_XII_FALLBACK = { sections: [
+    { title: "Jam ke-1", links: [] },
+    { title: "Jam ke-2", links: [] },
+    { title: "Jam ke-3", links: [] },
+    { title: "UH - Susulan - Remidi - Literasi", links: [
+      { name: "Latihan ASAS-1 Fisika XII", url: "https://script.google.com/macros/s/AKfycbwoBTU8iWIrUNUKM5Xt0NlBceE2yzg6_p_UYcs--JFwugDT62H2Z7uRT4Vf2gka53OK/exec" },
+      { name: "Summative Test - Offering Help & News Item", url: "https://docs.google.com/forms/d/e/1FAIpQLScsamavwyuPlwhEl6SqoTIZEpJ512HC9NDcaZ1pdHVkDf2z7g/viewform" },
+      { name: "UH Listrik Bolak Balik", url: "https://script.google.com/macros/s/AKfycbwm7k2Vk6qxXRlwSBdfEBiSbYRqYNtHSKfqjPk8yJPBqbugpeyDRgdTNyLPRf8p6s21/exec" },
+      { name: "UH Induksi Elektromagnet", url: "https://script.google.com/macros/s/AKfycbyZ4TThVXgn8p8BQoEaqt1P0ObZDjTLXdpwygAtX3UHqywIiWs636Akq4G9MG91LII/exec" },
+      { name: "Susulan ASTS-1 Fisika", url: "https://docs.google.com/forms/d/e/1FAIpQLSfG5-bMddWFfFTSBerqiriH7gCqrm2XyQBQRR-8d_vZ4D2dJA/viewform?usp=header" },
+      { name: "Paket C", url: "https://linksoal1c.com" }
+    ] }
+  ] };
+
+  function renderKelasXII(data) {
+    const box = document.getElementById('kelasXIIList');
+    box.innerHTML = '';
+    (data.sections || []).forEach(sec => {
+      const wrap = document.createElement('div');
+      wrap.className = 'jadwal';
+      const label = document.createElement('div');
+      label.className = 'label';
+      label.textContent = sec.title || '';
+      label.onclick = function () { toggle(this); };
+      wrap.appendChild(label);
+      const links = (sec.links || []).filter(l => isSafeFormUrl(l.url));
+      if (links.length) {
+        const content = document.createElement('div');
+        content.className = 'content';
+        links.forEach(l => {
+          const b = document.createElement('button');
+          b.className = 'btn';
+          b.textContent = l.name || l.url;
+          b.onclick = function () { openExam(l.url, false, true); };
+          content.appendChild(b);
+        });
+        wrap.appendChild(content);
+      }
+      box.appendChild(wrap);
+    });
+  }
+
+  function loadKelasXII() {
+    renderKelasXII(KELAS_XII_FALLBACK);
+    fetch('kelas_xii.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(data => {
+        const total = (data.sections || []).reduce((n, s) => n + (s.links || []).length, 0);
+        if (total > 0) renderKelasXII(data);
+      })
+      .catch(() => {});
   }
 
   function toggle(el) {
@@ -895,12 +946,40 @@
         // Bawa catatan tab yang sedang dibuka, supaya setelah SEB reload
         // halaman langsung kembali ke tab yang sama.
         rememberTab();
-        openInSEB(file + '?tab=' + encodeURIComponent(currentTabId()));
+        let link = file + '?tab=' + encodeURIComponent(currentTabId());
+        if (currentFormUrl) link += '&form=' + encodeURIComponent(currentFormUrl);
+        openInSEB(link);
       }
     });
   }
   addSecretTrigger('secretCorner', 'bebas.seb');
   addSecretTrigger('secretCornerLeft', 'ujian.seb');
+
+  /* SOAL YANG SEDANG DIBUKA
+     - Soal yang dibuka dari halaman ini (openExam) langsung tercatat.
+     - Soal yang diklik di dalam halaman Kelas XII dikirim oleh halaman itu
+       lewat postMessage (perlu potongan kode kecil di kelas_xii.html). */
+  let currentFormUrl = null;
+  const KELAS_PAGE_ORIGIN = 'https://l483x4m.smaksw.sch.id';
+  function isSafeFormUrl(u) { return typeof u === 'string' && /^https:\/\//i.test(u); }
+
+  const _openExamTrack = openExam;
+  openExam = function(url) {
+    _openExamTrack.apply(this, arguments);
+    const isMenuPage = typeof url === 'string' && url.indexOf(KELAS_PAGE_ORIGIN) === 0;
+    currentFormUrl = (!isMenuPage && isSafeFormUrl(url)) ? url : null;
+  };
+  const _switchTabTrack = switchTab;
+  switchTab = function() {
+    _switchTabTrack.apply(this, arguments);
+    currentFormUrl = null;
+  };
+  window.addEventListener('message', function(e) {
+    if (e.origin !== KELAS_PAGE_ORIGIN) return;
+    const d = e.data;
+    if (d && d.type === 'asesmen-open' && isSafeFormUrl(d.url)) currentFormUrl = d.url;
+    if (d && d.type === 'asesmen-menu') currentFormUrl = null;
+  });
 
   /* KEMBALI KE TAB YANG SAMA SETELAH GANTI MODE
      SEB menambahkan ?tab=... ke alamat halaman ini (perlu "Allow Query Parameter"
@@ -913,27 +992,34 @@
   // kalau SEB tidak meneruskan ?tab=... ke alamat halaman.
   function rememberTab() {
     try {
-      localStorage.setItem('sebReturnTab', JSON.stringify({ tab: currentTabId(), t: Date.now() }));
+      localStorage.setItem('sebReturnTab', JSON.stringify({ tab: currentTabId(), form: currentFormUrl, t: Date.now() }));
     } catch (e) {}
   }
   function takeRememberedTab() {
     try {
       const saved = JSON.parse(localStorage.getItem('sebReturnTab') || 'null');
       localStorage.removeItem('sebReturnTab');
-      if (saved && Date.now() - saved.t < 3 * 60 * 1000) return saved.tab;
+      if (saved && Date.now() - saved.t < 3 * 60 * 1000) return saved;
     } catch (e) {}
     return null;
   }
+  loadKelasXII();
+
   (function restoreTabFromLink() {
-    const fromStorage = takeRememberedTab();
-    const tab = new URLSearchParams(location.search).get('tab') || fromStorage;
+    const saved = takeRememberedTab() || {};
+    const params = new URLSearchParams(location.search);
+    const tab = params.get('tab') || saved.tab;
+    const form = params.get('form') || saved.form;
     if (!tab || tab === 'homeTab' || !document.getElementById(tab)) return;
     const btns = document.querySelectorAll('.nav-btn');
     const btnFor = { kelasXTab: btns[1], kelasXITab: btns[2], kelasXIITab: btns[3] };
     if (tab === 'kelasXIITab') {
       openKelasXII(btnFor.kelasXIITab);
+      // Buka lagi soal yang tadi sedang dikerjakan.
+      if (isSafeFormUrl(form)) openExam(form, false, true);
     } else if (btnFor[tab]) {
       switchTab(tab, btnFor[tab]);
+      if (isSafeFormUrl(form)) openExam(form);
     }
   })();
 
