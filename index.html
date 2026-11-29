@@ -894,6 +894,7 @@
         taps = [];
         // Bawa catatan tab yang sedang dibuka, supaya setelah SEB reload
         // halaman langsung kembali ke tab yang sama.
+        rememberTab();
         openInSEB(file + '?tab=' + encodeURIComponent(currentTabId()));
       }
     });
@@ -908,8 +909,24 @@
     const active = document.querySelector('.tab-content.active');
     return active ? active.id : 'homeTab';
   }
+  // Cadangan: simpan tab di penyimpanan HP (berlaku 3 menit), untuk jaga-jaga
+  // kalau SEB tidak meneruskan ?tab=... ke alamat halaman.
+  function rememberTab() {
+    try {
+      localStorage.setItem('sebReturnTab', JSON.stringify({ tab: currentTabId(), t: Date.now() }));
+    } catch (e) {}
+  }
+  function takeRememberedTab() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('sebReturnTab') || 'null');
+      localStorage.removeItem('sebReturnTab');
+      if (saved && Date.now() - saved.t < 3 * 60 * 1000) return saved.tab;
+    } catch (e) {}
+    return null;
+  }
   (function restoreTabFromLink() {
-    const tab = new URLSearchParams(location.search).get('tab');
+    const fromStorage = takeRememberedTab();
+    const tab = new URLSearchParams(location.search).get('tab') || fromStorage;
     if (!tab || tab === 'homeTab' || !document.getElementById(tab)) return;
     const btns = document.querySelectorAll('.nav-btn');
     const btnFor = { kelasXTab: btns[1], kelasXITab: btns[2], kelasXIITab: btns[3] };
