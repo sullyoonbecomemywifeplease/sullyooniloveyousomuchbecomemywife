@@ -1,0 +1,30 @@
+name: Sync Kelas XII
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'   # kira-kira tiap 15 menit
+  workflow_dispatch:         # bisa dijalankan manual dari tab Actions
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Salin daftar soal Kelas XII
+        run: python3 tools/sync_kelas_xii.py kelas_xii.json
+
+      - name: Simpan jika ada perubahan
+        run: |
+          if [ -n "$(git status --porcelain kelas_xii.json)" ]; then
+            git config user.name "sync-bot"
+            git config user.email "sync-bot@users.noreply.github.com"
+            git add kelas_xii.json
+            git commit -m "Update daftar soal Kelas XII"
+            git push
+          else
+            echo "Tidak ada perubahan."
+          fi
