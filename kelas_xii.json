@@ -1,0 +1,46 @@
+{
+  "updated": "2026-11-29T10:20:59+00:00",
+  "sections": [
+    {
+      "title": "Jam ke-1",
+      "links": []
+    },
+    {
+      "title": "Jam ke-2",
+      "links": []
+    },
+    {
+      "title": "Jam ke-3",
+      "links": []
+    },
+    {
+      "title": "UH - Susulan - Remidi - Literasi",
+      "links": [
+        {
+          "name": "Latihan ASAS-1 Fisika XII",
+          "url": "https://script.google.com/macros/s/AKfycbwoBTU8iWIrUNUKM5Xt0NlBceE2yzg6_p_UYcs--JFwugDT62H2Z7uRT4Vf2gka53OK/exec"
+        },
+        {
+          "name": "Summative Test - Offering Help & News Item",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLScsamavwyuPlwhEl6SqoTIZEpJ512HC9NDcaZ1pdHVkDf2z7g/viewform"
+        },
+        {
+          "name": "UH Listrik Bolak Balik",
+          "url": "https://script.google.com/macros/s/AKfycbwm7k2Vk6qxXRlwSBdfEBiSbYRqYNtHSKfqjPk8yJPBqbugpeyDRgdTNyLPRf8p6s21/exec"
+        },
+        {
+          "name": "UH Induksi Elektromagnet",
+          "url": "https://script.google.com/macros/s/AKfycbyZ4TThVXgn8p8BQoEaqt1P0ObZDjTLXdpwygAtX3UHqywIiWs636Akq4G9MG91LII/exec"
+        },
+        {
+          "name": "Susulan ASTS-1 Fisika",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSfG5-bMddWFfFTSBerqiriH7gCqrm2XyQBQRR-8d_vZ4D2dJA/viewform?usp=header"
+        },
+        {
+          "name": "Paket C",
+          "url": "https://linksoal1c.com"
+        }
+      ]
+    }
+  ]
+}
