@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
-<!-- versi 8 -->
+<!-- versi 9 -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -353,7 +353,14 @@
        dengan sedikit jarak di tepi. Saat ditarik melewati ujung atas/bawah,
        yang terlihat warna biru. */
     #appRoot.kelas-mode, #appRoot.kelas-mode #topInset { background: #ffffff; }
-    #appRoot.kelas-mode #scrollArea { background: #1e293b; }
+    /* Biru tua hanya selebar kotak abu-abu; tepi kiri/kanan tetap putih */
+    #appRoot.kelas-mode #scrollArea {
+      --tepi: max(10px, calc((100% - 957px) / 2));
+      background: linear-gradient(to right,
+        #ffffff 0, #ffffff var(--tepi),
+        #1e293b var(--tepi), #1e293b calc(100% - var(--tepi)),
+        #ffffff calc(100% - var(--tepi)), #ffffff 100%);
+    }
     /* iPhone hanya memantul (dan menampilkan biru) kalau bisa di-scroll, jadi buat 1px lebih tinggi dari layar */
     #appRoot.kelas-mode .container { max-width: none; background: #ffffff; padding: 12px 10px 0; min-height: calc(100% + 1px);
                                      display: flex !important; flex-direction: column; }
@@ -370,6 +377,12 @@
       right: 0;
       margin: 0 auto;
     }
+
+    /* Di dalam SEB: SEB sudah punya bar sendiri di atas & bawah, jadi ruang untuk
+       notch/status bar iPhone TIDAK perlu ditambahkan lagi (ini penyebab ruang putih
+       di atas yang kadang tipis, kadang tebal). */
+    html.in-seb #topInset, html.in-seb #bottomInset { height: 0 !important; flex-basis: 0 !important; }
+    html.in-seb #appRoot.exam-mode #examFrameContainer { top: 0; bottom: 0; }
 
     /* EMBEDDED IFRAME */
     #examFrameContainer {
@@ -677,6 +690,8 @@
   <div id="secretCorner" style="position:fixed;top:env(safe-area-inset-top,0px);right:0;width:48px;height:48px;z-index:2147483646;background:transparent;-webkit-tap-highlight-color:transparent;cursor:pointer;touch-action:manipulation;"></div>
   <div id="secretCornerLeft" style="position:fixed;top:env(safe-area-inset-top,0px);left:0;width:48px;height:48px;z-index:2147483646;background:transparent;-webkit-tap-highlight-color:transparent;cursor:pointer;touch-action:manipulation;"></div>
 <script>
+  // Tandai jika halaman dibuka di Safe Exam Browser (lihat CSS html.in-seb)
+  if (/SEB/i.test(navigator.userAgent)) document.documentElement.classList.add('in-seb');
   let isSecretUnlocked = false;
 
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
