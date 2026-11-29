@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
-<!-- versi 10 -->
+<!-- versi 12 -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -352,15 +352,18 @@
     /* Halaman kelas dibingkai seperti di Google Sites: latar putih, kotak abu-abu
        dengan sedikit jarak di tepi. Saat ditarik melewati ujung atas/bawah,
        yang terlihat warna biru. */
-    #appRoot.kelas-mode, #appRoot.kelas-mode #topInset { background: #ffffff; }
-    /* Biru tua hanya selebar kotak abu-abu; tepi kiri/kanan tetap putih */
-    #appRoot.kelas-mode #scrollArea {
+    #appRoot.kelas-mode #topInset { background: #ffffff; }
+    /* Biru tua hanya selebar kotak abu-abu; tepi kiri/kanan tetap putih.
+       Warna ini dipasang di lapisan BELAKANG (appRoot), dan area scroll dibuat transparan,
+       karena iPhone mengisi area pantulan dengan satu warna polos dari area scroll. */
+    #appRoot.kelas-mode {
       --tepi: max(10px, calc((100% - 957px) / 2));
       background: linear-gradient(to right,
         #ffffff 0, #ffffff var(--tepi),
         #1e293b var(--tepi), #1e293b calc(100% - var(--tepi)),
         #ffffff calc(100% - var(--tepi)), #ffffff 100%);
     }
+    #appRoot.kelas-mode #scrollArea { background: transparent; }
     /* iPhone hanya memantul (dan menampilkan biru) kalau bisa di-scroll, jadi buat 1px lebih tinggi dari layar */
     #appRoot.kelas-mode .container { max-width: none; background: #ffffff; padding: 12px 10px 0; min-height: calc(100% + 1px);
                                      display: flex !important; flex-direction: column; }
@@ -383,6 +386,40 @@
        di atas yang kadang tipis, kadang tebal). */
     html.in-seb #topInset, html.in-seb #bottomInset { height: 0 !important; flex-basis: 0 !important; }
     html.in-seb #appRoot.exam-mode #examFrameContainer { top: 0; bottom: 0; }
+
+    /* Saat soal (mis. Google Form) terbuka dalam bingkai: kalau iPhone meneruskan tarikan
+       melewati ujung soal ke halaman ini, yang terlihat juga biru tua selebar kotak.
+       - examFrameContainer: area scroll transparan, 1px bisa di-scroll supaya bisa memantul
+       - examFrameInner: bingkai putih (jarak tipis) + soal
+       - warna biru tua di lapisan belakang (appRoot) */
+    #examFrameInner { width: 100%; height: 100%; }
+    #appRoot.exam-mode.framed-mode {
+      --tepi: max(10px, calc((100% - 957px) / 2));
+      background: linear-gradient(to right,
+        #ffffff 0, #ffffff var(--tepi),
+        #1e293b var(--tepi), #1e293b calc(100% - var(--tepi)),
+        #ffffff calc(100% - var(--tepi)), #ffffff 100%);
+    }
+    #appRoot.exam-mode.framed-mode #examFrameContainer.framed {
+      background: transparent;
+      padding: 0;
+      max-width: none;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    #appRoot.exam-mode.framed-mode #examFrameContainer.framed #examFrameInner {
+      height: calc(100% + 1px);
+      background: #ffffff;
+      padding: 24px 0 0;
+    }
+    #appRoot.exam-mode.framed-mode #examFrameContainer.framed #examIframe {
+      display: block;
+      max-width: 957px;
+      margin: 0 auto;
+    }
+    @media (max-width: 600px) {
+      #appRoot.exam-mode.framed-mode #examFrameContainer.framed #examFrameInner { padding: 12px 10px 0; }
+    }
 
     /* EMBEDDED IFRAME */
     #examFrameContainer {
@@ -575,7 +612,7 @@
       <div class="home-day" id="homeDay"></div>
       <div class="home-date" id="homeDate"></div>
       <div class="home-clock" id="homeClock"></div>
-      <div id="versionTag" style="text-align:center;font-size:10px;color:#b0b4ba;margin-top:14px;">versi 10</div>
+      <div id="versionTag" style="text-align:center;font-size:10px;color:#b0b4ba;margin-top:14px;">versi 12</div>
     </div>
 
     <div id="kelasXTab" class="tab-content kelas-page">
@@ -631,7 +668,9 @@
 
   <!-- CONTAINER IFRAME SOAL -->
   <div id="examFrameContainer">
-    <iframe id="examIframe" src="about:blank" allow="camera; microphone; display-capture"></iframe>
+    <div id="examFrameInner">
+      <iframe id="examIframe" src="about:blank" allow="camera; microphone; display-capture"></iframe>
+    </div>
   </div>
 
   </div><!-- /scrollArea -->
@@ -695,7 +734,7 @@
   if (/SEB/i.test(navigator.userAgent)) document.documentElement.classList.add('in-seb');
   window.addEventListener('DOMContentLoaded', () => {
     const tag = document.getElementById('versionTag');
-    if (tag) tag.textContent = 'versi 10 · ' + (document.documentElement.classList.contains('in-seb') ? 'SEB ✓' : 'bukan SEB');
+    if (tag) tag.textContent = 'versi 12 · ' + (document.documentElement.classList.contains('in-seb') ? 'SEB ✓' : 'bukan SEB');
   });
   let isSecretUnlocked = false;
 
