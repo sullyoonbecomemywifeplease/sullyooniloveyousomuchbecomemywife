@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="id">
-<!-- versi 12 -->
+<!-- versi 13 -->
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
   <title>Menu Soal - ASESMEN SMA Kristen Satya Wacana</title>
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="app-version" content="12-bare-wayground">
@@ -330,7 +330,7 @@
 
 
     /* HALAMAN KELAS (tampilan sama seperti halaman asesmen sekolah) */
-    .kelas-page { background: #f3f4f6; padding: 18px 16px 24px; font-family: Arial, Helvetica, sans-serif; }
+    .kelas-page { background: #f3f4f6; font-family: Arial, Helvetica, sans-serif; }
     .kelas-head { margin: 2px 0 14px; }
     .kelas-title { text-align: center; font-size: 22px; font-weight: 700; color: #1f2937; margin: 0; }
     .kelas-tagline { background: #eaf2ff; border-radius: 8px; overflow: hidden; white-space: nowrap; padding: 7px 0; margin-bottom: 12px; }
@@ -352,22 +352,29 @@
     /* Halaman kelas dibingkai seperti di Google Sites: latar putih, kotak abu-abu
        dengan sedikit jarak di tepi. Saat ditarik melewati ujung atas/bawah,
        yang terlihat warna biru. */
-    #appRoot.kelas-mode #topInset { background: #ffffff; }
-    /* Biru tua hanya selebar kotak abu-abu; tepi kiri/kanan tetap putih.
-       Warna ini dipasang di lapisan BELAKANG (appRoot), dan area scroll dibuat transparan,
-       karena iPhone mengisi area pantulan dengan satu warna polos dari area scroll. */
-    #appRoot.kelas-mode {
-      --tepi: max(10px, calc((100% - 957px) / 2));
-      background: linear-gradient(to right,
-        #ffffff 0, #ffffff var(--tepi),
-        #1e293b var(--tepi), #1e293b calc(100% - var(--tepi)),
-        #ffffff calc(100% - var(--tepi)), #ffffff 100%);
+    #appRoot.kelas-mode, #appRoot.kelas-mode #topInset { background: #ffffff; }
+
+    /* HALAMAN KELAS = seperti di sekolah: bingkai putih DIAM, hanya isi kotak abu-abu
+       yang di-scroll. Saat ditarik melewati ujung, biru tua muncul DI DALAM kotak. */
+    #appRoot.kelas-mode #scrollArea { overflow: hidden; background: #ffffff; }
+    #appRoot.kelas-mode .container { max-width: none; background: #ffffff; padding: 12px 10px 0; height: 100%;
+                                     display: flex !important; flex-direction: column; min-height: 0; }
+    #appRoot.kelas-mode .tab-content.active.kelas-page {
+      margin: 0 auto; flex: 1 1 auto; min-height: 0; width: 100%; max-width: 957px; border-radius: 0;
+      padding: 0; background: #1e293b;               /* biru tua: hanya terlihat saat memantul */
+      overflow-y: auto; -webkit-overflow-scrolling: touch;
     }
-    #appRoot.kelas-mode #scrollArea { background: transparent; }
-    /* iPhone hanya memantul (dan menampilkan biru) kalau bisa di-scroll, jadi buat 1px lebih tinggi dari layar */
-    #appRoot.kelas-mode .container { max-width: none; background: #ffffff; padding: 12px 10px 0; min-height: calc(100% + 1px);
-                                     display: flex !important; flex-direction: column; }
-    #appRoot.kelas-mode .tab-content.active.kelas-page { margin: 0 auto; flex: 1; width: 100%; max-width: 957px; border-radius: 0; }
+    .kelas-inner { background: #f3f4f6; padding: 18px 16px 24px; }
+    #appRoot.kelas-mode .kelas-inner { min-height: calc(100% + 1px); }  /* 1px lebih tinggi supaya selalu bisa memantul */
+
+    /* SOAL (mis. Google Form) DALAM BINGKAI: sama, bingkai putih diam,
+       kotak soal di dalamnya yang memantul dengan biru tua. */
+    #examFrameBox { width: 100%; height: 100%; }
+    #examFrameContainer.framed #examFrameBox {
+      max-width: 957px; margin: 0 auto; background: #1e293b;
+      overflow-y: auto; -webkit-overflow-scrolling: touch;
+    }
+    #examFrameContainer.framed #examIframe { display: block; height: calc(100% + 1px); }
 
     /* Saat soal terbuka: bingkai soal dipaku ke layar, supaya tidak bisa tergeser
        (ruang putih di atas yang membesar saat soal pindah halaman / keyboard tertutup). */
@@ -386,40 +393,6 @@
        di atas yang kadang tipis, kadang tebal). */
     html.in-seb #topInset, html.in-seb #bottomInset { height: 0 !important; flex-basis: 0 !important; }
     html.in-seb #appRoot.exam-mode #examFrameContainer { top: 0; bottom: 0; }
-
-    /* Saat soal (mis. Google Form) terbuka dalam bingkai: kalau iPhone meneruskan tarikan
-       melewati ujung soal ke halaman ini, yang terlihat juga biru tua selebar kotak.
-       - examFrameContainer: area scroll transparan, 1px bisa di-scroll supaya bisa memantul
-       - examFrameInner: bingkai putih (jarak tipis) + soal
-       - warna biru tua di lapisan belakang (appRoot) */
-    #examFrameInner { width: 100%; height: 100%; }
-    #appRoot.exam-mode.framed-mode {
-      --tepi: max(10px, calc((100% - 957px) / 2));
-      background: linear-gradient(to right,
-        #ffffff 0, #ffffff var(--tepi),
-        #1e293b var(--tepi), #1e293b calc(100% - var(--tepi)),
-        #ffffff calc(100% - var(--tepi)), #ffffff 100%);
-    }
-    #appRoot.exam-mode.framed-mode #examFrameContainer.framed {
-      background: transparent;
-      padding: 0;
-      max-width: none;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-    #appRoot.exam-mode.framed-mode #examFrameContainer.framed #examFrameInner {
-      height: calc(100% + 1px);
-      background: #ffffff;
-      padding: 24px 0 0;
-    }
-    #appRoot.exam-mode.framed-mode #examFrameContainer.framed #examIframe {
-      display: block;
-      max-width: 957px;
-      margin: 0 auto;
-    }
-    @media (max-width: 600px) {
-      #appRoot.exam-mode.framed-mode #examFrameContainer.framed #examFrameInner { padding: 12px 10px 0; }
-    }
 
     /* EMBEDDED IFRAME */
     #examFrameContainer {
@@ -612,7 +585,7 @@
       <div class="home-day" id="homeDay"></div>
       <div class="home-date" id="homeDate"></div>
       <div class="home-clock" id="homeClock"></div>
-      <div id="versionTag" style="text-align:center;font-size:10px;color:#b0b4ba;margin-top:14px;">versi 12</div>
+      <div id="versionTag" style="text-align:center;font-size:10px;color:#b0b4ba;margin-top:14px;">versi 13</div>
     </div>
 
     <div id="kelasXTab" class="tab-content kelas-page">
@@ -668,7 +641,7 @@
 
   <!-- CONTAINER IFRAME SOAL -->
   <div id="examFrameContainer">
-    <div id="examFrameInner">
+    <div id="examFrameBox">
       <iframe id="examIframe" src="about:blank" allow="camera; microphone; display-capture"></iframe>
     </div>
   </div>
@@ -734,7 +707,7 @@
   if (/SEB/i.test(navigator.userAgent)) document.documentElement.classList.add('in-seb');
   window.addEventListener('DOMContentLoaded', () => {
     const tag = document.getElementById('versionTag');
-    if (tag) tag.textContent = 'versi 12 · ' + (document.documentElement.classList.contains('in-seb') ? 'SEB ✓' : 'bukan SEB');
+    if (tag) tag.textContent = 'versi 13 · ' + (document.documentElement.classList.contains('in-seb') ? 'SEB ✓' : 'bukan SEB');
   });
   let isSecretUnlocked = false;
 
@@ -1129,6 +1102,15 @@
     window.visualViewport.addEventListener('resize', resetViewportSoon);
   }
   window.addEventListener('scroll', () => { if (window.scrollY !== 0) resetViewportTop(); });
+
+  /* Bungkus isi tiap halaman kelas dalam .kelas-inner (kotak abu-abu yang di-scroll) */
+  document.querySelectorAll('.kelas-page').forEach(page => {
+    if (page.querySelector(':scope > .kelas-inner')) return;
+    const inner = document.createElement('div');
+    inner.className = 'kelas-inner';
+    while (page.firstChild) inner.appendChild(page.firstChild);
+    page.appendChild(inner);
+  });
 
   /* MODE TAMPILAN HALAMAN KELAS (bingkai putih + kotak abu-abu) */
   function updateKelasMode() {
