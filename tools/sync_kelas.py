@@ -93,7 +93,11 @@ def sync_one(source_url, output):
     sections = parse(html)
     total = sum(len(s["links"]) for s in sections)
     if total == 0:
+        # Info untuk mencari tahu kenapa tidak ada soal yang terbaca.
         print(f"{output}: tidak ada soal ditemukan; file lama dibiarkan.")
+        print(f"  ukuran halaman: {len(html)} karakter, jumlah tag <a: {html.lower().count('<a ')}, "
+              f"ada 'Akses Ditolak': {'Akses Ditolak' in html}, ada 'docs.google.com': {'docs.google.com' in html}")
+        print("  awal halaman:", " ".join(html[:400].split()))
         return
     try:
         with open(output, encoding="utf-8") as f:
