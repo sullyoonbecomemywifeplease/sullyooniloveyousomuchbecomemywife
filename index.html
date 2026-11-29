@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+<!-- versi 7 -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -353,7 +354,8 @@
        yang terlihat warna biru. */
     #appRoot.kelas-mode, #appRoot.kelas-mode #topInset { background: #ffffff; }
     #appRoot.kelas-mode #scrollArea { background: #007bff; }
-    #appRoot.kelas-mode .container { max-width: none; background: #ffffff; padding: 12px 10px 0; min-height: 100%;
+    /* iPhone hanya memantul (dan menampilkan biru) kalau bisa di-scroll, jadi buat 1px lebih tinggi dari layar */
+    #appRoot.kelas-mode .container { max-width: none; background: #ffffff; padding: 12px 10px 0; min-height: calc(100% + 1px);
                                      display: flex !important; flex-direction: column; }
     #appRoot.kelas-mode .tab-content.active.kelas-page { margin: 0 auto; flex: 1; width: 100%; max-width: 957px; border-radius: 0; }
 
