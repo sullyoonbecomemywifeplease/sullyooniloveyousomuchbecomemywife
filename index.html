@@ -899,6 +899,46 @@
   addSecretTrigger('secretCorner', 'bebas.seb');
   addSecretTrigger('secretCornerLeft', 'ujian.seb');
 
+  /* KELAS XII (framed): pindahkan area ketuk ke atas logo kiri & kanan di halaman asesmen.
+     Logo ada di dalam iframe, jadi area transparan diletakkan tepat di atasnya. */
+  function positionSecretCorners() {
+    const right = document.getElementById('secretCorner');
+    const left = document.getElementById('secretCornerLeft');
+    const box = document.getElementById('examFrameContainer');
+    const framed = box.classList.contains('framed') && box.style.display !== 'none';
+    if (framed) {
+      const r = document.getElementById('examIframe').getBoundingClientRect();
+      const w = 90, h = 80;
+      left.style.left = r.left + 'px';
+      left.style.right = 'auto';
+      right.style.left = (r.right - w) + 'px';
+      right.style.right = 'auto';
+      [left, right].forEach(el => {
+        el.style.top = r.top + 'px';
+        el.style.width = w + 'px';
+        el.style.height = h + 'px';
+      });
+    } else {
+      left.style.left = '0'; left.style.right = 'auto';
+      right.style.right = '0'; right.style.left = 'auto';
+      [left, right].forEach(el => {
+        el.style.top = 'env(safe-area-inset-top,0px)';
+        el.style.width = '48px';
+        el.style.height = '48px';
+      });
+    }
+  }
+  function refreshSecretCorners() {
+    requestAnimationFrame(() => requestAnimationFrame(positionSecretCorners));
+  }
+  const _openExam = openExam;
+  openExam = function() { _openExam.apply(this, arguments); refreshSecretCorners(); };
+  const _switchTab = switchTab;
+  switchTab = function() { _switchTab.apply(this, arguments); refreshSecretCorners(); };
+  window.addEventListener('resize', refreshSecretCorners);
+  window.addEventListener('orientationchange', () => setTimeout(positionSecretCorners, 300));
+  refreshSecretCorners();
+
 </script>
 
 </body>
