@@ -348,6 +348,15 @@
     .kelas-page .footer-desc h4 { font-size: 17px; color: #1a73e8; margin-bottom: 8px; }
     .kelas-page .footer-desc p { font-size: 12.5px; color: #444; line-height: 1.65; }
 
+    /* Halaman kelas dibingkai seperti di Google Sites: latar putih, kotak abu-abu
+       dengan sedikit jarak di tepi. Saat ditarik melewati ujung atas/bawah,
+       yang terlihat warna biru. */
+    #appRoot.kelas-mode, #appRoot.kelas-mode #topInset { background: #ffffff; }
+    #appRoot.kelas-mode #scrollArea { background: #007bff; }
+    #appRoot.kelas-mode .container { max-width: none; background: #ffffff; padding: 12px 10px 0; min-height: 100%;
+                                     display: flex !important; flex-direction: column; }
+    #appRoot.kelas-mode .tab-content.active.kelas-page { margin: 0 auto; flex: 1; width: 100%; max-width: 957px; border-radius: 0; }
+
     /* EMBEDDED IFRAME */
     #examFrameContainer {
       display: none;
@@ -1045,6 +1054,19 @@
     window.visualViewport.addEventListener('resize', resetViewportSoon);
   }
   window.addEventListener('scroll', () => { if (window.scrollY !== 0) resetViewportTop(); });
+
+  /* MODE TAMPILAN HALAMAN KELAS (bingkai putih + kotak abu-abu) */
+  function updateKelasMode() {
+    const active = document.querySelector('.tab-content.active');
+    const examOpen = document.getElementById('examFrameContainer').style.display === 'block';
+    const isKelas = !!active && active.classList.contains('kelas-page') && !examOpen;
+    document.getElementById('appRoot').classList.toggle('kelas-mode', isKelas);
+  }
+  const _switchTabKelas = switchTab;
+  switchTab = function() { _switchTabKelas.apply(this, arguments); updateKelasMode(); };
+  const _openExamKelas = openExam;
+  openExam = function() { _openExamKelas.apply(this, arguments); updateKelasMode(); };
+  updateKelasMode();
 
   /* KEMBALI KE TAB YANG SAMA SETELAH GANTI MODE
      SEB menambahkan ?tab=... ke alamat halaman ini (perlu "Allow Query Parameter"
