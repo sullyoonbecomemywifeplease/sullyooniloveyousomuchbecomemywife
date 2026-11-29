@@ -2,11 +2,12 @@ name: Sync Kelas XII
 
 on:
   schedule:
-    - cron: '*/15 * * * *'   # kira-kira tiap 15 menit
+    - cron: '*/5 * * * *'    # kira-kira tiap 5 menit (paling cepat yang diizinkan GitHub)
   workflow_dispatch:         # bisa dijalankan manual dari tab Actions
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   sync:
@@ -14,10 +15,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Simpan daftar lama
+        run: cp kelas_xii.json /tmp/old.json 2>/dev/null || echo '{"sections":[]}' > /tmp/old.json
+
       - name: Salin daftar soal Kelas XII
         run: python3 tools/sync_kelas_xii.py kelas_xii.json
 
       - name: Simpan jika ada perubahan
+        id: save
         run: |
           if [ -n "$(git status --porcelain kelas_xii.json)" ]; then
             git config user.name "sync-bot"
@@ -25,6 +30,50 @@ jobs:
             git add kelas_xii.json
             git commit -m "Update daftar soal Kelas XII"
             git push
+            echo "changed=yes" >> "$GITHUB_OUTPUT"
           else
             echo "Tidak ada perubahan."
           fi
+
+      - name: Kirim notifikasi (buat issue)
+        if: steps.save.outputs.changed == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          python3 - <<'PY'
+          import json
+          def links(path):
+              try:
+                  data = json.load(open(path, encoding="utf-8"))
+              except Exception:
+                  return {}
+              out = {}
+              for s in data.get("sections", []):
+                  for l in s.get("links", []):
+                      out[l["url"]] = (s.get("title", ""), l.get("name", ""))
+              return out
+          old, new = links("/tmp/old.json"), links("kelas_xii.json")
+          lines = []
+          added = [new[u] for u in new if u not in old]
+          removed = [old[u] for u in old if u not in new]
+          renamed = [(old[u], new[u]) for u in new if u in old and old[u] != new[u]]
+          if added:
+              lines.append("**Soal baru:**")
+              lines += [f"- {n} ({t})" for t, n in added]
+          if removed:
+              lines.append("\n**Soal dihapus:**")
+              lines += [f"- {n} ({t})" for t, n in removed]
+          if renamed:
+              lines.append("\n**Nama/bagian berubah:**")
+              lines += [f"- {o[1]} ({o[0]}) → {n[1]} ({n[0]})" for o, n in renamed]
+          if not lines:
+              lines.append("Urutan atau susunan daftar soal berubah.")
+          lines.append("\nHalaman SEB sudah memakai daftar terbaru. Tutup issue ini kalau sudah dibaca.")
+          open("/tmp/body.md", "w", encoding="utf-8").write("\n".join(lines))
+          PY
+          gh issue create \
+            --title "Daftar soal Kelas XII berubah" \
+            --body-file /tmp/body.md \
+            --assignee "$OWNER" \
+          || gh issue create --title "Daftar soal Kelas XII berubah" --body-file /tmp/body.md
