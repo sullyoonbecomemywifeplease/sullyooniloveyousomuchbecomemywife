@@ -1020,6 +1020,32 @@
     if (d && d.type === 'asesmen-menu') currentFormUrl = null;
   });
 
+  /* JAGA POSISI LAYAR TETAP DI ATAS
+     Di iPhone, setelah keyboard dipakai di dalam soal (mis. mengetik password) atau
+     soal pindah halaman, layar kadang tergeser dan muncul ruang putih di atas.
+     Kembalikan posisi ke paling atas setiap halaman soal dimuat / keyboard tertutup. */
+  function resetViewportTop() {
+    try {
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      const root = document.getElementById('appRoot');
+      if (root) root.scrollTop = 0;
+      const box = document.getElementById('examFrameContainer');
+      if (box) box.scrollTop = 0;
+    } catch (e) {}
+  }
+  function resetViewportSoon() {
+    resetViewportTop();
+    setTimeout(resetViewportTop, 150);
+    setTimeout(resetViewportTop, 500);
+  }
+  document.getElementById('examIframe').addEventListener('load', resetViewportSoon);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', resetViewportSoon);
+  }
+  window.addEventListener('scroll', () => { if (window.scrollY !== 0) resetViewportTop(); });
+
   /* KEMBALI KE TAB YANG SAMA SETELAH GANTI MODE
      SEB menambahkan ?tab=... ke alamat halaman ini (perlu "Allow Query Parameter"
      dinyalakan di ujian.seb dan bebas.seb). */
