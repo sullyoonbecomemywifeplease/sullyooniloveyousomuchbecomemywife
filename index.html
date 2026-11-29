@@ -892,12 +892,33 @@
       taps.push(now);
       if (taps.length >= 5) {
         taps = [];
-        openInSEB(file);
+        // Bawa catatan tab yang sedang dibuka, supaya setelah SEB reload
+        // halaman langsung kembali ke tab yang sama.
+        openInSEB(file + '?tab=' + encodeURIComponent(currentTabId()));
       }
     });
   }
   addSecretTrigger('secretCorner', 'bebas.seb');
   addSecretTrigger('secretCornerLeft', 'ujian.seb');
+
+  /* KEMBALI KE TAB YANG SAMA SETELAH GANTI MODE
+     SEB menambahkan ?tab=... ke alamat halaman ini (perlu "Allow Query Parameter"
+     dinyalakan di ujian.seb dan bebas.seb). */
+  function currentTabId() {
+    const active = document.querySelector('.tab-content.active');
+    return active ? active.id : 'homeTab';
+  }
+  (function restoreTabFromLink() {
+    const tab = new URLSearchParams(location.search).get('tab');
+    if (!tab || tab === 'homeTab' || !document.getElementById(tab)) return;
+    const btns = document.querySelectorAll('.nav-btn');
+    const btnFor = { kelasXTab: btns[1], kelasXITab: btns[2], kelasXIITab: btns[3] };
+    if (tab === 'kelasXIITab') {
+      openKelasXII(btnFor.kelasXIITab);
+    } else if (btnFor[tab]) {
+      switchTab(tab, btnFor[tab]);
+    }
+  })();
 
   /* KELAS XII (framed): pindahkan area ketuk ke atas logo kiri & kanan di halaman asesmen.
      Logo ada di dalam iframe, jadi area transparan diletakkan tepat di atasnya. */
