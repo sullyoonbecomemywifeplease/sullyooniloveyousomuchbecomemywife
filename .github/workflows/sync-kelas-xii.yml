@@ -2,8 +2,13 @@ name: Sync Kelas X & XII
 
 on:
   schedule:
-    - cron: '*/5 * * * *'    # kira-kira tiap 5 menit (paling cepat yang diizinkan GitHub)
-  workflow_dispatch:         # bisa dijalankan manual dari tab Actions
+    - cron: '*/5 * * * *'    # cadangan: jadwal GitHub (sering terlambat)
+  workflow_dispatch:         # dijalankan tiap 5 menit oleh cron-job.org, atau manual dari tab Actions
+
+# Jangan jalan bersamaan: run berikutnya menunggu yang sedang jalan selesai.
+concurrency:
+  group: sync-kelas
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -37,6 +42,7 @@ jobs:
             git config user.email "sync-bot@users.noreply.github.com"
             git add $changed
             git commit -m "Update daftar soal:$changed"
+            git pull --rebase --quiet origin main || true
             git push
           else
             echo "Tidak ada perubahan."
