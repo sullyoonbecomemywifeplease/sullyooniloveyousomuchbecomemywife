@@ -12,6 +12,7 @@ Cara kerja:
 import json
 import re
 import sys
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from html.parser import HTMLParser
@@ -84,6 +85,61 @@ def parse(html):
     return p.sections
 
 
+# ---------------------------------------------------------------------------
+# STATUS SOAL: apakah siswa benar-benar bisa membuka soal?
+#   "terbuka" : soal bisa dibuka siapa saja
+#   "privat"  : perlu login / perlu izin akses (Google minta masuk akun)
+#   "ditutup" : Google Form tidak lagi menerima jawaban
+#   "error"   : tidak bisa dicek (internet putus, alamat salah, dll.) -> status lama dipakai
+# ---------------------------------------------------------------------------
+LOGIN_HINTS = ("accounts.google.com", "servicelogin", "/signin")
+CLOSED_HINTS = ("no longer accepting responses", "tidak lagi menerima tanggapan",
+                "tidak lagi menerima respons", "/closedform", "closedform",
+                "soal belum dibuka", "belum dibuka")   # pesan tutup buatan guru
+NEED_ACCESS_HINTS = ("you need access", "anda memerlukan akses", "request access", "minta akses",
+                     "you need permission", "anda memerlukan izin")
+
+
+def check_status(url):
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36",
+        "Accept-Language": "id,en;q=0.8",
+    })
+    try:
+        resp = urllib.request.urlopen(req, timeout=20)
+        final = resp.geturl().lower()
+        body = resp.read(400_000).decode("utf-8", "replace").lower()
+    except urllib.error.HTTPError as e:
+        if e.code in (401, 403):
+            return "privat"
+        return "error"
+    except Exception:
+        return "error"
+    if any(h in final for h in LOGIN_HINTS):
+        return "privat"
+    if any(h in final or h in body for h in CLOSED_HINTS):
+        return "ditutup"
+    if any(h in body for h in NEED_ACCESS_HINTS):
+        return "privat"
+    return "terbuka"
+
+
+def add_statuses(sections, old_sections):
+    """Isi link["status"]; kalau pengecekan gagal ("error"), pakai status lama."""
+    old_status = {}
+    for s in old_sections or []:
+        for l in s.get("links", []):
+            if l.get("status"):
+                old_status[l["url"]] = l["status"]
+    for s in sections:
+        for l in s["links"]:
+            st = check_status(l["url"])
+            if st == "error":
+                st = old_status.get(l["url"], "terbuka")
+            l["status"] = st
+            print(f"   [{st}] {l['name']}")
+
+
 def sync_one(source_url, output):
     req = urllib.request.Request(source_url, headers={
         "User-Agent": "Mozilla/5.0 (sync kelas)",
@@ -102,11 +158,12 @@ def sync_one(source_url, output):
     try:
         with open(output, encoding="utf-8") as f:
             old = json.load(f)
-        if old.get("sections") == sections:
-            print(f"{output}: tidak ada perubahan.")
-            return
     except (FileNotFoundError, ValueError):
-        pass
+        old = {}
+    add_statuses(sections, old.get("sections"))
+    if old.get("sections") == sections:
+        print(f"{output}: tidak ada perubahan.")
+        return
     data = {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "sections": sections}
     with open(output, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
