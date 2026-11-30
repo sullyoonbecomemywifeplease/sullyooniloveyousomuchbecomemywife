@@ -1,13 +1,23 @@
 {
-  "updated": "2026-11-29T10:29:06+00:00",
+  "updated": "2026-11-30T08:00:21+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
-      "links": []
+      "links": [
+        {
+          "name": "PAK - BP",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLScuymeQCSCKVqkJaZxrSh0NsTWTMwPysOopOfPUIJcCpAsrnQ/viewform?usp=header"
+        }
+      ]
     },
     {
       "title": "Jam ke-2",
-      "links": []
+      "links": [
+        {
+          "name": "Matematika",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSe0B_XCGfcVXPlZupjdx3oVAd4Bp8-bNDHnUM4Rp83pnOZ8Bg/viewform?usp=header"
+        }
+      ]
     },
     {
       "title": "Jam ke-3",
@@ -19,10 +29,6 @@
         {
           "name": "Latihan ASAS-1 Fisika XII",
           "url": "https://script.google.com/macros/s/AKfycbwoBTU8iWIrUNUKM5Xt0NlBceE2yzg6_p_UYcs--JFwugDT62H2Z7uRT4Vf2gka53OK/exec"
-        },
-        {
-          "name": "Summative Test - Offering Help & News Item",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLScsamavwyuPlwhEl6SqoTIZEpJ512HC9NDcaZ1pdHVkDf2z7g/viewform"
         },
         {
           "name": "UH Listrik Bolak Balik",
