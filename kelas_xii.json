@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T09:45:45+00:00",
+  "updated": "2026-11-30T13:15:28+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -36,7 +36,7 @@
         {
           "name": "UH Listrik Bolak Balik",
           "url": "https://script.google.com/macros/s/AKfycbwm7k2Vk6qxXRlwSBdfEBiSbYRqYNtHSKfqjPk8yJPBqbugpeyDRgdTNyLPRf8p6s21/exec",
-          "status": "privat"
+          "status": "terbuka"
         },
         {
           "name": "UH Induksi Elektromagnet",
