@@ -55,9 +55,11 @@ jobs:
               kelas_x.json)   kelas="Kelas X" ;;
               kelas_xii.json) kelas="Kelas XII" ;;
             esac
-            F="$f" python3 - <<'PY'
+            F="$f" KELAS="$kelas" python3 - <<'PY'
           import json, os
           f = os.environ["F"]
+          kelas = os.environ["KELAS"]
+          LABEL = {"terbuka": "terbuka", "privat": "privat (perlu login)", "ditutup": "ditutup (tidak menerima jawaban)"}
           def links(path):
               try:
                   data = json.load(open(path, encoding="utf-8"))
@@ -66,29 +68,51 @@ jobs:
               out = {}
               for s in data.get("sections", []):
                   for l in s.get("links", []):
-                      out[l["url"]] = (s.get("title", ""), l.get("name", ""))
+                      out[l["url"]] = (s.get("title", ""), l.get("name", ""), l.get("status", ""))
               return out
           old, new = links("/tmp/old/" + f), links(f)
           lines = []
           added = [new[u] for u in new if u not in old]
           removed = [old[u] for u in old if u not in new]
-          renamed = [(old[u], new[u]) for u in new if u in old and old[u] != new[u]]
+          renamed = [(old[u], new[u]) for u in new if u in old and old[u][:2] != new[u][:2]]
+          # perubahan status (privat/ditutup -> terbuka, atau sebaliknya)
+          opened = [new[u] for u in new if u in old and old[u][2] and old[u][2] != "terbuka" and new[u][2] == "terbuka"]
+          shut = [(old[u], new[u]) for u in new if u in old and old[u][2] == "terbuka" and new[u][2] not in ("", "terbuka")]
+          other = [(old[u], new[u]) for u in new if u in old and old[u][2] and new[u][2]
+                   and old[u][2] != new[u][2] and "terbuka" not in (old[u][2], new[u][2])]
+          if opened:
+              lines.append("🔓 **Soal DIBUKA (sekarang bisa diakses siswa):**")
+              lines += [f"- {n} ({t})" for t, n, _ in opened]
+          if shut:
+              lines.append("\n🔒 **Soal DITUTUP lagi:**")
+              lines += [f"- {n[1]} ({n[0]}) — {LABEL.get(n[2], n[2])}" for o, n in shut]
+          if other:
+              lines.append("\n**Status berubah:**")
+              lines += [f"- {n[1]} ({n[0]}): {LABEL.get(o[2], o[2])} → {LABEL.get(n[2], n[2])}" for o, n in other]
           if added:
-              lines.append("**Soal baru:**")
-              lines += [f"- {n} ({t})" for t, n in added]
+              lines.append("\n**Soal baru:**")
+              lines += [f"- {n} ({t}) — {LABEL.get(st, 'status belum diketahui')}" for t, n, st in added]
           if removed:
               lines.append("\n**Soal dihapus:**")
-              lines += [f"- {n} ({t})" for t, n in removed]
+              lines += [f"- {n} ({t})" for t, n, _ in removed]
           if renamed:
               lines.append("\n**Nama/bagian berubah:**")
               lines += [f"- {o[1]} ({o[0]}) → {n[1]} ({n[0]})" for o, n in renamed]
           if not lines:
               lines.append("Urutan atau susunan daftar soal berubah.")
+          if opened:
+              title = f"🔓 Soal dibuka ({kelas}): " + ", ".join(n for _, n, _ in opened)
+          elif shut:
+              title = f"🔒 Soal ditutup ({kelas}): " + ", ".join(n[1] for _, n in shut)
+          else:
+              title = f"Daftar soal {kelas} berubah"
+          open("/tmp/title.txt", "w", encoding="utf-8").write(title[:250])
           lines.append("\nHalaman SEB sudah memakai daftar terbaru. Tutup issue ini kalau sudah dibaca.")
           open("/tmp/body.md", "w", encoding="utf-8").write("\n".join(lines))
           PY
-            gh issue create --title "Daftar soal $kelas berubah" --body-file /tmp/body.md --assignee "$OWNER" \
-              || gh issue create --title "Daftar soal $kelas berubah" --body-file /tmp/body.md
+            title="$(cat /tmp/title.txt)"
+            gh issue create --title "$title" --body-file /tmp/body.md --assignee "$OWNER" \
+              || gh issue create --title "$title" --body-file /tmp/body.md
           done
 
       - name: Tandai gagal jika salah satu halaman tidak bisa dibaca
