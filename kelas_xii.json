@@ -1,12 +1,13 @@
 {
-  "updated": "2026-11-30T08:00:21+00:00",
+  "updated": "2026-11-30T09:45:45+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
       "links": [
         {
           "name": "PAK - BP",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLScuymeQCSCKVqkJaZxrSh0NsTWTMwPysOopOfPUIJcCpAsrnQ/viewform?usp=header"
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLScuymeQCSCKVqkJaZxrSh0NsTWTMwPysOopOfPUIJcCpAsrnQ/viewform?usp=header",
+          "status": "ditutup"
         }
       ]
     },
@@ -15,7 +16,8 @@
       "links": [
         {
           "name": "Matematika",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLSe0B_XCGfcVXPlZupjdx3oVAd4Bp8-bNDHnUM4Rp83pnOZ8Bg/viewform?usp=header"
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSe0B_XCGfcVXPlZupjdx3oVAd4Bp8-bNDHnUM4Rp83pnOZ8Bg/viewform?usp=header",
+          "status": "ditutup"
         }
       ]
     },
@@ -28,23 +30,28 @@
       "links": [
         {
           "name": "Latihan ASAS-1 Fisika XII",
-          "url": "https://script.google.com/macros/s/AKfycbwoBTU8iWIrUNUKM5Xt0NlBceE2yzg6_p_UYcs--JFwugDT62H2Z7uRT4Vf2gka53OK/exec"
+          "url": "https://script.google.com/macros/s/AKfycbwoBTU8iWIrUNUKM5Xt0NlBceE2yzg6_p_UYcs--JFwugDT62H2Z7uRT4Vf2gka53OK/exec",
+          "status": "terbuka"
         },
         {
           "name": "UH Listrik Bolak Balik",
-          "url": "https://script.google.com/macros/s/AKfycbwm7k2Vk6qxXRlwSBdfEBiSbYRqYNtHSKfqjPk8yJPBqbugpeyDRgdTNyLPRf8p6s21/exec"
+          "url": "https://script.google.com/macros/s/AKfycbwm7k2Vk6qxXRlwSBdfEBiSbYRqYNtHSKfqjPk8yJPBqbugpeyDRgdTNyLPRf8p6s21/exec",
+          "status": "terbuka"
         },
         {
           "name": "UH Induksi Elektromagnet",
-          "url": "https://script.google.com/macros/s/AKfycbyZ4TThVXgn8p8BQoEaqt1P0ObZDjTLXdpwygAtX3UHqywIiWs636Akq4G9MG91LII/exec"
+          "url": "https://script.google.com/macros/s/AKfycbyZ4TThVXgn8p8BQoEaqt1P0ObZDjTLXdpwygAtX3UHqywIiWs636Akq4G9MG91LII/exec",
+          "status": "terbuka"
         },
         {
           "name": "Susulan ASTS-1 Fisika",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLSfG5-bMddWFfFTSBerqiriH7gCqrm2XyQBQRR-8d_vZ4D2dJA/viewform?usp=header"
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSfG5-bMddWFfFTSBerqiriH7gCqrm2XyQBQRR-8d_vZ4D2dJA/viewform?usp=header",
+          "status": "ditutup"
         },
         {
           "name": "Paket C",
-          "url": "https://linksoal1c.com"
+          "url": "https://linksoal1c.com",
+          "status": "terbuka"
         }
       ]
     }
