@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T04:35:26+00:00",
+  "updated": "2026-12-01T04:40:26+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -28,6 +28,16 @@
     {
       "title": "UH - Susulan - Remidi - Literasi",
       "links": [
+        {
+          "name": "PAK - BP",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLScuymeQCSCKVqkJaZxrSh0NsTWTMwPysOopOfPUIJcCpAsrnQ/viewform?usp=header",
+          "status": "ditutup"
+        },
+        {
+          "name": "Matematika",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSe0B_XCGfcVXPlZupjdx3oVAd4Bp8-bNDHnUM4Rp83pnOZ8Bg/viewform?usp=header",
+          "status": "ditutup"
+        },
         {
           "name": "praASAS-1 KIMIA-XII 2026/2027",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSeFng9gkgBCkMsUc2NTCxI4W-1iD2_C_hDcdMAzDncN4SWzcA/viewform",

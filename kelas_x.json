@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T09:45:40+00:00",
+  "updated": "2026-12-01T04:40:20+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -28,6 +28,16 @@
     {
       "title": "UH - Susulan - Remidi - Literasi",
       "links": [
+        {
+          "name": "PAK - BP",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLScSvxvJhklyH_CAn5FmUQUcO4hGYnSdwkwutc00CeGBima_bQ/viewform",
+          "status": "ditutup"
+        },
+        {
+          "name": "Matematika",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSe1iYdcELXMGOe-K-r1UETmk48Bw-UPXbSFUlmsYLWnZRYs4Q/viewform?usp=header",
+          "status": "ditutup"
+        },
         {
           "name": "ASH Hakekat Fisika & K3",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSd_HW16U4r-g-vh5VElC_R7McBVQJl7g_H1hgusXxu7n5HaXw/viewform",
