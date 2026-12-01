@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-01T05:20:20+00:00",
+  "updated": "2026-12-01T06:06:15+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
       "links": [
         {
-          "name": "PAK - BP",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLScSvxvJhklyH_CAn5FmUQUcO4hGYnSdwkwutc00CeGBima_bQ/viewform",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "ASAS-1 PAK &amp; BP -X 2026/2027"
+          "name": "Bahasa Indonesia",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSfcnu5ZBG5v2cFuod9SjbX_Q7Bb_9CNtRNIpMWfFw-LWSUsgQ/viewform?usp=header",
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         }
       ]
     },
@@ -17,11 +17,11 @@
       "title": "Jam ke-2",
       "links": [
         {
-          "name": "Matematika",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLSe1iYdcELXMGOe-K-r1UETmk48Bw-UPXbSFUlmsYLWnZRYs4Q/viewform?usp=header",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "ASAS-1 MATEMATIKA-X 2026/2027"
+          "name": "Kimia",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSdUpG4Q4TBexrxSAq0mfu1t0bzpEpX-MNua4zDApWEZbbeAeQ/viewform?usp=header",
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         }
       ]
     },
