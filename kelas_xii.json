@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-01T05:20:25+00:00",
+  "updated": "2026-12-01T06:42:20+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
       "links": [
         {
-          "name": "PAK - BP",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLScuymeQCSCKVqkJaZxrSh0NsTWTMwPysOopOfPUIJcCpAsrnQ/viewform?usp=header",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "ASAS-1 PAK &amp; BP-XII 2026/2027"
+          "name": "Bahasa Indonesia",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSeWlGzuH9OxjfOD9EPTMwzGuQFdKsg1oSmohjR6LHHoAq8_nQ/viewform?usp=header",
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         }
       ]
     },
@@ -17,11 +17,25 @@
       "title": "Jam ke-2",
       "links": [
         {
-          "name": "Matematika",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLSe0B_XCGfcVXPlZupjdx3oVAd4Bp8-bNDHnUM4Rp83pnOZ8Bg/viewform?usp=header",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "ASAS-1 MATEMATIKA-XII 2026/2027"
+          "name": "Kimia",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSdMnizxeudCYNaXRixRG5mOupcyugOlX1z_lTzF862eaMflow/viewform?usp=header",
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
+        },
+        {
+          "name": "Mandarin",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSeVrJfw3iO-SyzA7CFqC17Dt0uZp2xTpfKPWqRACagq4XB44w/viewform?usp=header",
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
+        },
+        {
+          "name": "Sosiologi",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSfk0nJ9v0CVwr38VlqB-dGi_rQBf15PILSPW9luzGNToqfAJw/viewform?usp=header",
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         }
       ]
     },
