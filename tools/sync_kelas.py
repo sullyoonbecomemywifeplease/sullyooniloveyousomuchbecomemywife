@@ -100,7 +100,40 @@ NEED_ACCESS_HINTS = ("you need access", "anda memerlukan akses", "request access
                      "you need permission", "anda memerlukan izin")
 
 
-def check_status(url):
+# Peringatan bawaan Google (jangan dianggap "ada field password")
+GOOGLE_PW_WARNINGS = (
+    "never submit passwords through google forms",
+    "jangan pernah mengirimkan sandi melalui google",
+    "jangan pernah mengirim sandi",
+)
+# Label field yang menandakan soal digembok password (hanya untuk deteksi ADA/TIDAK)
+PW_FIELD_HINTS = ("password", "kata sandi", "sandi", "kode akses")
+
+
+def detect_password_field(body_lower):
+    """True kalau soal tampak memerlukan password. Hanya ya/tidak — TIDAK pernah
+    membaca atau mengembalikan nilai password apa pun."""
+    b = body_lower
+    for w in GOOGLE_PW_WARNINGS:          # buang peringatan Google supaya tidak salah deteksi
+        b = b.replace(w, " ")
+    return any(h in b for h in PW_FIELD_HINTS)
+
+
+def extract_title(raw):
+    """Judul soal (metadata publik, bukan rahasia)."""
+    m = re.search(r"<title[^>]*>(.*?)</title>", raw, re.I | re.S)
+    if not m:
+        return ""
+    t = re.sub(r"\s+", " ", m.group(1)).strip()
+    for suf in (" - Google Forms", " - Google Formulir"):
+        if t.endswith(suf):
+            t = t[: -len(suf)].strip()
+    return t
+
+
+def check_form(url):
+    """Status + metadata PUBLIK saja: status akses, apakah password diperlukan (ya/tidak),
+    dan judul. TIDAK pernah membaca nilai password/kredensial apa pun."""
     req = urllib.request.Request(url, headers={
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36",
         "Accept-Language": "id,en;q=0.8",
@@ -108,36 +141,58 @@ def check_status(url):
     try:
         resp = urllib.request.urlopen(req, timeout=20)
         final = resp.geturl().lower()
-        body = resp.read(400_000).decode("utf-8", "replace").lower()
+        raw = resp.read(400_000).decode("utf-8", "replace")
+        body = raw.lower()
     except urllib.error.HTTPError as e:
-        if e.code in (401, 403):
-            return "privat"
-        return "error"
-    except Exception:
-        return "error"
-    if any(h in final for h in LOGIN_HINTS):
-        return "privat"
-    if any(h in final or h in body for h in CLOSED_HINTS):
-        return "ditutup"
-    if any(h in body for h in NEED_ACCESS_HINTS):
-        return "privat"
-    return "terbuka"
+        # 401/403 dari server biasanya blokir sementara ke IP GitHub, BUKAN tanda privat.
+        # Form yang benar-benar privat mengarahkan ke halaman login (ditangkap di bawah).
+        return {"status": "error", "perlu_password": None, "judul": "", "why": "http %s (dianggap gagal, pakai status lama)" % e.code}
+    except Exception as e:
+        return {"status": "error", "perlu_password": None, "judul": "", "why": "gagal: %s" % type(e).__name__}
+
+    # Form Google yang benar-benar termuat selalu menyertakan blob datanya.
+    has_form_data = ("fb_public_load_data_" in body) or ("fb_load_data_" in body)
+    login_redirect = any(h in final for h in LOGIN_HINTS)
+
+    if login_redirect and not has_form_data:
+        status, why = "privat", "redirect ke login: %s" % final
+    elif any(h in final or h in body for h in CLOSED_HINTS):
+        status, why = "ditutup", "ada teks 'tutup/belum dibuka'"
+    elif has_form_data:
+        status, why = "terbuka", ""   # form termuat (walau ada gerbang password) = bisa diakses
+    elif any(h in body for h in NEED_ACCESS_HINTS):
+        status, why = "privat", "halaman 'perlu akses/izin' (tanpa data form)"
+    else:
+        status, why = "terbuka", "tidak ada tanda terkunci"
+
+    # metadata hanya relevan saat soal benar-benar terbuka
+    perlu = detect_password_field(body) if status == "terbuka" else None
+    judul = extract_title(raw) if status == "terbuka" else ""
+    return {"status": status, "perlu_password": perlu, "judul": judul, "why": why}
 
 
 def add_statuses(sections, old_sections):
-    """Isi link["status"]; kalau pengecekan gagal ("error"), pakai status lama."""
-    old_status = {}
+    """Isi status + metadata publik tiap link. Kalau cek gagal ('error'),
+    pakai nilai lama supaya tidak memicu notifikasi palsu."""
+    old = {}
     for s in old_sections or []:
         for l in s.get("links", []):
-            if l.get("status"):
-                old_status[l["url"]] = l["status"]
+            old[l["url"]] = l
     for s in sections:
         for l in s["links"]:
-            st = check_status(l["url"])
-            if st == "error":
-                st = old_status.get(l["url"], "terbuka")
-            l["status"] = st
-            print(f"   [{st}] {l['name']}")
+            info = check_form(l["url"])
+            prev = old.get(l["url"], {})
+            if info["status"] == "error":
+                l["status"] = prev.get("status", "terbuka")
+                l["perlu_password"] = prev.get("perlu_password")
+                l["judul"] = prev.get("judul", "")
+            else:
+                l["status"] = info["status"]
+                l["perlu_password"] = info["perlu_password"]
+                l["judul"] = info["judul"]
+            pw = {True: "perlu-password", False: "tanpa-password", None: "-"}[l["perlu_password"]]
+            why = info.get("why", "")
+            print(f"   [{l['status']}] [{pw}] {l['name']}" + (f"  <- {why}" if why else ""))
 
 
 def sync_one(source_url, output):
