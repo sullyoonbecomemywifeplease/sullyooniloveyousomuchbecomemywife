@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T06:42:20+00:00",
+  "updated": "2026-12-01T14:00:48+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -63,9 +63,9 @@
         {
           "name": "praASAS-1 KIMIA-XII 2026/2027",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSeFng9gkgBCkMsUc2NTCxI4W-1iD2_C_hDcdMAzDncN4SWzcA/viewform",
-          "status": "terbuka",
-          "perlu_password": false,
-          "judul": "praASAS-1 KIMIA-XII 2026/2027"
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         },
         {
           "name": "Latihan ASAS-1 Fisika XII",
