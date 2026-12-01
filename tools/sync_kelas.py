@@ -93,9 +93,12 @@ def parse(html):
 #   "error"   : tidak bisa dicek (internet putus, alamat salah, dll.) -> status lama dipakai
 # ---------------------------------------------------------------------------
 LOGIN_HINTS = ("accounts.google.com", "servicelogin", "/signin")
-CLOSED_HINTS = ("no longer accepting responses", "tidak lagi menerima tanggapan",
-                "tidak lagi menerima respons", "/closedform", "closedform",
-                "soal belum dibuka", "belum dibuka")   # pesan tutup buatan guru
+# Pesan yang benar-benar tampil saat form DITUTUP (dicek di isi halaman).
+# Catatan: kata "closedform" TIDAK dipakai di sini karena muncul juga di kode
+# halaman form yang terbuka -> dulu bikin salah "ditutup". Redirect ke /closedform
+# dicek terpisah lewat URL akhir.
+CLOSED_MSG_HINTS = ("no longer accepting responses", "tidak lagi menerima tanggapan",
+                    "tidak lagi menerima respons", "soal belum dibuka")
 NEED_ACCESS_HINTS = ("you need access", "anda memerlukan akses", "request access", "minta akses",
                      "you need permission", "anda memerlukan izin")
 
@@ -153,13 +156,17 @@ def check_form(url):
     # Form Google yang benar-benar termuat selalu menyertakan blob datanya.
     has_form_data = ("fb_public_load_data_" in body) or ("fb_load_data_" in body)
     login_redirect = any(h in final for h in LOGIN_HINTS)
+    closed_redirect = "closedform" in final           # Google mengalihkan form tertutup ke .../closedform
+    closed_message = any(h in body for h in CLOSED_MSG_HINTS)
 
     if login_redirect and not has_form_data:
         status, why = "privat", "redirect ke login: %s" % final
-    elif any(h in final or h in body for h in CLOSED_HINTS):
-        status, why = "ditutup", "ada teks 'tutup/belum dibuka'"
+    elif closed_redirect:
+        status, why = "ditutup", "dialihkan ke /closedform"
     elif has_form_data:
         status, why = "terbuka", ""   # form termuat (walau ada gerbang password) = bisa diakses
+    elif closed_message:
+        status, why = "ditutup", "ada pesan 'tidak menerima jawaban / belum dibuka'"
     elif any(h in body for h in NEED_ACCESS_HINTS):
         status, why = "privat", "halaman 'perlu akses/izin' (tanpa data form)"
     else:
