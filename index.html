@@ -55,7 +55,8 @@
     #topInset {
       flex: 0 0 env(safe-area-inset-top, 0px);
       height: env(safe-area-inset-top, 0px);
-      background: #f2f2f7;
+      min-height: 22px;            /* strip abu-abu tetap terlihat walau tanpa notch */
+      background: #c2c7ce;         /* abu-abu senada taskbar bawah (chrome SEB) */
     }
 
     /* MODE BARE (khusus Wayground): tanpa taskbar, tanpa strip berwarna.
@@ -74,7 +75,7 @@
        jadi taskbar + strip jadi satu blok abu-abu yang rapi. */
     #bottomInset {
       flex: 0 0 auto;
-      min-height: calc(env(safe-area-inset-bottom, 0px) + 14px);
+      min-height: env(safe-area-inset-bottom, 0px);  /* cukup untuk home indicator, tidak tebal */
       background: #c2c7ce;
     }
     /* #topInset dibiarkan mengikuti mode (putih di home/kelas, abu-abu saat ujian)
@@ -168,11 +169,11 @@
     }
 
     /* HOME (Google Sites look) */
-    #appRoot.home-mode, #appRoot.home-mode #topInset { background: #ffffff; }
+    #appRoot.home-mode { background: #ffffff; }
     #homeTab.active { margin-top: 8px; }
 
     /* KELAS XII: framed like the Google Sites embed, not edge-to-edge */
-    #appRoot.framed-mode, #appRoot.framed-mode #topInset { background: #ffffff; }
+    #appRoot.framed-mode { background: #ffffff; }
     #examFrameContainer.framed {
       max-width: 957px;
       margin: 0 auto;
@@ -355,7 +356,7 @@
     /* Halaman kelas dibingkai seperti di Google Sites: latar putih, kotak abu-abu
        dengan sedikit jarak di tepi. Saat ditarik melewati ujung atas/bawah,
        yang terlihat warna biru. */
-    #appRoot.kelas-mode, #appRoot.kelas-mode #topInset { background: #ffffff; }
+    #appRoot.kelas-mode { background: #ffffff; }
 
     /* HALAMAN KELAS = seperti di sekolah: bingkai putih DIAM, hanya isi kotak abu-abu
        yang di-scroll. Saat ditarik melewati ujung, biru tua muncul DI DALAM kotak. */
