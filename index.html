@@ -69,12 +69,15 @@
       background: #ffffff;
     }
 
-    /* Original dark-gray strip below the taskbar (home indicator area). */
-    /* Bottom spacer removed: page goes all the way to the bottom edge */
-    #bottomInset { display: none !important; }
-
-    /* Bottom taskbar removed */
-    .asm-bottom-bar { display: none !important; }
+    /* Bottom bar + strips dinyalakan lagi (seperti tampilan SEB). */
+    /* Strip gelap di bawah taskbar (area home indicator). */
+    #bottomInset {
+      flex: 0 0 auto;
+      min-height: calc(env(safe-area-inset-bottom, 0px) + 14px);
+      background: #6b6f76;
+    }
+    /* Strip abu-abu di atas (area status bar), senada dengan bottom bar. */
+    #topInset { background: #c2c7ce !important; flex-basis: auto; min-height: 22px; }
 
     #appRoot.exam-mode #topInset {
       background: #c2c7ce;
