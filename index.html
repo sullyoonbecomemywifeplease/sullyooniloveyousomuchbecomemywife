@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="id">
-<!-- versi 13 -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
@@ -585,7 +584,6 @@
       <div class="home-day" id="homeDay"></div>
       <div class="home-date" id="homeDate"></div>
       <div class="home-clock" id="homeClock"></div>
-      <div id="versionTag" style="text-align:center;font-size:10px;color:#b0b4ba;margin-top:14px;">versi 13</div>
     </div>
 
     <div id="kelasXTab" class="tab-content kelas-page">
@@ -705,10 +703,6 @@
 <script>
   // Tandai jika halaman dibuka di Safe Exam Browser (lihat CSS html.in-seb)
   if (/SEB/i.test(navigator.userAgent)) document.documentElement.classList.add('in-seb');
-  window.addEventListener('DOMContentLoaded', () => {
-    const tag = document.getElementById('versionTag');
-    if (tag) tag.textContent = 'versi 13 · ' + (document.documentElement.classList.contains('in-seb') ? 'SEB ✓' : 'bukan SEB');
-  });
   let isSecretUnlocked = false;
 
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
@@ -1209,5 +1203,9 @@
 
 </script>
 
+  <!-- ANALITIK (GoatCounter) — hitung kunjungan + jenis HP/OS/browser, tanpa cookie.
+       GANTI "byebye123" dengan kode situs GoatCounter kamu (lihat langkah setup). -->
+  <script data-goatcounter="https://byebye123.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
