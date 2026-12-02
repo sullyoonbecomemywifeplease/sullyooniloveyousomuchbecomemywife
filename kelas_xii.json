@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T14:00:48+00:00",
+  "updated": "2026-12-02T00:04:21+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -7,9 +7,9 @@
         {
           "name": "Bahasa Indonesia",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSeWlGzuH9OxjfOD9EPTMwzGuQFdKsg1oSmohjR6LHHoAq8_nQ/viewform?usp=header",
-          "status": "ditutup",
-          "perlu_password": null,
-          "judul": ""
+          "status": "terbuka",
+          "perlu_password": true,
+          "judul": "ASAS-1 BAHASA INDONESIA-XII 2026/2027"
         }
       ]
     },
