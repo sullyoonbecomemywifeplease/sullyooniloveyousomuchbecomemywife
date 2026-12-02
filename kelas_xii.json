@@ -1,8 +1,43 @@
 {
-  "updated": "2026-12-02T02:24:27+00:00",
+  "updated": "2026-12-02T11:40:34+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
+      "links": [
+        {
+          "name": "Fisika",
+          "url": "https://script.google.com/macros/s/AKfycbzgPxEHs2cSu33ydXTQm0O_eNRPWf72EdEH6PDnsxp3H7zonJvxiaS_ffy9nJlDjfnn0g/exec",
+          "status": "terbuka",
+          "perlu_password": true,
+          "judul": "Ujian Online"
+        },
+        {
+          "name": "Geografi",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSc8ex5aU0NmAUmr_GfbCFZY4KSLDjF4h8aCZVRtoUY30eaKRA/viewform?usp=header",
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
+        }
+      ]
+    },
+    {
+      "title": "Jam ke-2",
+      "links": [
+        {
+          "name": "Pendidikan Pancasila",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSfk0nJ9v0CVwr38VlqB-dGi_rQBf15PILSPW9luzGNToqfAJw/viewform?usp=header",
+          "status": "terbuka",
+          "perlu_password": true,
+          "judul": "ASAS-1 SOSIOLOGI-XII 2026/2027"
+        }
+      ]
+    },
+    {
+      "title": "Jam ke-3",
+      "links": []
+    },
+    {
+      "title": "UH - Susulan - Remidi - Literasi",
       "links": [
         {
           "name": "Bahasa Indonesia",
@@ -10,12 +45,7 @@
           "status": "terbuka",
           "perlu_password": true,
           "judul": "ASAS-1 BAHASA INDONESIA-XII 2026/2027"
-        }
-      ]
-    },
-    {
-      "title": "Jam ke-2",
-      "links": [
+        },
         {
           "name": "Kimia",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSdMnizxeudCYNaXRixRG5mOupcyugOlX1z_lTzF862eaMflow/viewform?usp=header",
@@ -36,16 +66,7 @@
           "status": "terbuka",
           "perlu_password": true,
           "judul": "ASAS-1 SOSIOLOGI-XII 2026/2027"
-        }
-      ]
-    },
-    {
-      "title": "Jam ke-3",
-      "links": []
-    },
-    {
-      "title": "UH - Susulan - Remidi - Literasi",
-      "links": [
+        },
         {
           "name": "PAK - BP",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLScuymeQCSCKVqkJaZxrSh0NsTWTMwPysOopOfPUIJcCpAsrnQ/viewform?usp=header",
