@@ -55,8 +55,7 @@
     #topInset {
       flex: 0 0 env(safe-area-inset-top, 0px);
       height: env(safe-area-inset-top, 0px);
-      min-height: 22px;            /* strip abu-abu tetap terlihat walau tanpa notch */
-      background: #c2c7ce;         /* abu-abu senada taskbar bawah (chrome SEB) */
+      background: #f2f2f7;
     }
 
     /* MODE BARE (khusus Wayground): tanpa taskbar, tanpa strip berwarna.
@@ -70,16 +69,12 @@
       background: #ffffff;
     }
 
-    /* Bottom bar + strips dinyalakan lagi (seperti tampilan SEB asli). */
-    /* Strip bawah (area home indicator) — warnanya senada dengan taskbar,
-       jadi taskbar + strip jadi satu blok abu-abu yang rapi. */
-    #bottomInset {
-      flex: 0 0 auto;
-      min-height: env(safe-area-inset-bottom, 0px);  /* cukup untuk home indicator, tidak tebal */
-      background: #c2c7ce;
-    }
-    /* #topInset dibiarkan mengikuti mode (putih di home/kelas, abu-abu saat ujian)
-       seperti file lama, supaya tidak muncul pita abu-abu nyangkut di atas navbar. */
+    /* Original dark-gray strip below the taskbar (home indicator area). */
+    /* Bottom spacer removed: page goes all the way to the bottom edge */
+    #bottomInset { display: none !important; }
+
+    /* Bottom taskbar removed */
+    .asm-bottom-bar { display: none !important; }
 
     #appRoot.exam-mode #topInset {
       background: #c2c7ce;
@@ -169,11 +164,11 @@
     }
 
     /* HOME (Google Sites look) */
-    #appRoot.home-mode { background: #ffffff; }
+    #appRoot.home-mode, #appRoot.home-mode #topInset { background: #ffffff; }
     #homeTab.active { margin-top: 8px; }
 
     /* KELAS XII: framed like the Google Sites embed, not edge-to-edge */
-    #appRoot.framed-mode { background: #ffffff; }
+    #appRoot.framed-mode, #appRoot.framed-mode #topInset { background: #ffffff; }
     #examFrameContainer.framed {
       max-width: 957px;
       margin: 0 auto;
@@ -356,12 +351,12 @@
     /* Halaman kelas dibingkai seperti di Google Sites: latar putih, kotak abu-abu
        dengan sedikit jarak di tepi. Saat ditarik melewati ujung atas/bawah,
        yang terlihat warna biru. */
-    #appRoot.kelas-mode { background: #ffffff; }
+    #appRoot.kelas-mode, #appRoot.kelas-mode #topInset { background: #ffffff; }
 
     /* HALAMAN KELAS = seperti di sekolah: bingkai putih DIAM, hanya isi kotak abu-abu
        yang di-scroll. Saat ditarik melewati ujung, biru tua muncul DI DALAM kotak. */
     #appRoot.kelas-mode #scrollArea { overflow: hidden; background: #ffffff; }
-    #appRoot.kelas-mode .container { max-width: none; background: #ffffff; padding: 0 10px 0; height: 100%;
+    #appRoot.kelas-mode .container { max-width: none; background: #ffffff; padding: 12px 10px 0; height: 100%;
                                      display: flex !important; flex-direction: column; min-height: 0; }
     #appRoot.kelas-mode .tab-content.active.kelas-page {
       margin: 0 auto; flex: 1 1 auto; min-height: 0; width: 100%; max-width: 957px; border-radius: 0;
