@@ -69,15 +69,16 @@
       background: #ffffff;
     }
 
-    /* Bottom bar + strips dinyalakan lagi (seperti tampilan SEB). */
-    /* Strip gelap di bawah taskbar (area home indicator). */
+    /* Bottom bar + strips dinyalakan lagi (seperti tampilan SEB asli). */
+    /* Strip bawah (area home indicator) — warnanya senada dengan taskbar,
+       jadi taskbar + strip jadi satu blok abu-abu yang rapi. */
     #bottomInset {
       flex: 0 0 auto;
       min-height: calc(env(safe-area-inset-bottom, 0px) + 14px);
-      background: #6b6f76;
+      background: #c2c7ce;
     }
-    /* Strip abu-abu di atas (area status bar), senada dengan bottom bar. */
-    #topInset { background: #c2c7ce !important; flex-basis: auto; min-height: 22px; }
+    /* #topInset dibiarkan mengikuti mode (putih di home/kelas, abu-abu saat ujian)
+       seperti file lama, supaya tidak muncul pita abu-abu nyangkut di atas navbar. */
 
     #appRoot.exam-mode #topInset {
       background: #c2c7ce;
