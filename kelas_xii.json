@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T11:46:24+00:00",
+  "updated": "2026-12-02T11:52:27+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -25,10 +25,10 @@
       "links": [
         {
           "name": "Pendidikan Pancasila",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLSfk0nJ9v0CVwr38VlqB-dGi_rQBf15PILSPW9luzGNToqfAJw/viewform?usp=header",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "ASAS-1 SOSIOLOGI-XII 2026/2027"
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSf4IjF0UUxHuDr-B9yMVAtQMkum_R9RPCkZozLYNTlA6niJrg/viewform?usp=header",
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         }
       ]
     },
