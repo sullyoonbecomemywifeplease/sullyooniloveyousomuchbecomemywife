@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T07:36:34+00:00",
+  "updated": "2026-12-03T23:58:24+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -7,9 +7,9 @@
         {
           "name": "Bahasa Inggris",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSedcCGbjef-Tmz2Io5zLXskuWawcmk2WqEFr574n5A4Hf23ng/viewform?usp=header",
-          "status": "ditutup",
-          "perlu_password": null,
-          "judul": ""
+          "status": "terbuka",
+          "perlu_password": true,
+          "judul": "ASAS-1 BAHASA INGGRIS-XII 2026/2027"
         }
       ]
     },
