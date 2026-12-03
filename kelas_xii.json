@@ -1,8 +1,43 @@
 {
-  "updated": "2026-12-03T02:24:24+00:00",
+  "updated": "2026-12-03T07:36:34+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
+      "links": [
+        {
+          "name": "Bahasa Inggris",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSedcCGbjef-Tmz2Io5zLXskuWawcmk2WqEFr574n5A4Hf23ng/viewform?usp=header",
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
+        }
+      ]
+    },
+    {
+      "title": "Jam ke-2",
+      "links": [
+        {
+          "name": "Informatika",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSeP3tgXH55S5S1Wm-1pIAet9RTu7Xy7W9XtCPMxcjJ8EiDefw/viewform?usp=header",
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
+        },
+        {
+          "name": "Antropologi",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLScbtVU9xu89mQI9cWQjRLthN_RMtvEYoqQF-E6qpIdGhsh2YQ/viewform?usp=header",
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
+        }
+      ]
+    },
+    {
+      "title": "Jam ke-3",
+      "links": []
+    },
+    {
+      "title": "UH - Susulan - Remidi - Literasi",
       "links": [
         {
           "name": "Fisika",
@@ -17,28 +52,14 @@
           "status": "terbuka",
           "perlu_password": true,
           "judul": "ASAS-1 GEOGRAFI-XII 2026/2027"
-        }
-      ]
-    },
-    {
-      "title": "Jam ke-2",
-      "links": [
+        },
         {
           "name": "Pendidikan Pancasila",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSf4IjF0UUxHuDr-B9yMVAtQMkum_R9RPCkZozLYNTlA6niJrg/viewform?usp=header",
           "status": "terbuka",
           "perlu_password": true,
           "judul": "ASAS-1 PENDIDIKAN PANCASILA-XII 2026/2027"
-        }
-      ]
-    },
-    {
-      "title": "Jam ke-3",
-      "links": []
-    },
-    {
-      "title": "UH - Susulan - Remidi - Literasi",
-      "links": [
+        },
         {
           "name": "Bahasa Indonesia",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSeWlGzuH9OxjfOD9EPTMwzGuQFdKsg1oSmohjR6LHHoAq8_nQ/viewform?usp=header",
