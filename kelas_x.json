@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T23:52:16+00:00",
+  "updated": "2026-12-03T02:22:15+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -19,9 +19,9 @@
         {
           "name": "Pendidikan Pancasila",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSfwlVW_4mIwWzF9QRDOxp_ZL8QdWYpoZQ9jd4KP53oPBCaWOg/viewform?usp=header",
-          "status": "ditutup",
-          "perlu_password": null,
-          "judul": ""
+          "status": "terbuka",
+          "perlu_password": true,
+          "judul": "ASAS-1 PENDIDIKAN PANCASILA-X 2026/2027"
         }
       ]
     },
