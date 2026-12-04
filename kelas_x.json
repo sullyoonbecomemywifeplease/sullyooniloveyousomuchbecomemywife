@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T23:56:17+00:00",
+  "updated": "2026-12-04T02:24:14+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -19,9 +19,9 @@
         {
           "name": "Sosiologi",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSdDfJqRgNX15gu6KlFhbIk7yJgWHPan9hNI7nA4DPke07dRsA/viewform?usp=header",
-          "status": "ditutup",
-          "perlu_password": null,
-          "judul": ""
+          "status": "terbuka",
+          "perlu_password": true,
+          "judul": "ASAS-1 SOSIOLOGI-X 2026/2027"
         }
       ]
     },
