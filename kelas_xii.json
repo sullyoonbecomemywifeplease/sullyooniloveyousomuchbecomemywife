@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-04T02:28:23+00:00",
+  "updated": "2026-12-06T02:32:30+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
       "links": [
         {
-          "name": "Bahasa Inggris",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLSedcCGbjef-Tmz2Io5zLXskuWawcmk2WqEFr574n5A4Hf23ng/viewform?usp=header",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "ASAS-1 BAHASA INGGRIS-XII 2026/2027"
+          "name": "Sejarah",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSeNK8muDHD0LygqqrPBvnCPz6IZi_C6JfQeo_pgrpgjVojYcg/viewform?usp=header",
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         }
       ]
     },
@@ -17,14 +17,21 @@
       "title": "Jam ke-2",
       "links": [
         {
-          "name": "Informatika",
+          "name": "Ekonomi",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSeP3tgXH55S5S1Wm-1pIAet9RTu7Xy7W9XtCPMxcjJ8EiDefw/viewform?usp=header",
           "status": "terbuka",
           "perlu_password": true,
           "judul": "ASAS-1 INFORMATIKA-XII 2026/2027"
         },
         {
-          "name": "Antropologi",
+          "name": "Bhs. Inggris (TL)",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLScbtVU9xu89mQI9cWQjRLthN_RMtvEYoqQF-E6qpIdGhsh2YQ/viewform?usp=header",
+          "status": "terbuka",
+          "perlu_password": true,
+          "judul": "ASAS-1 ANTROPOLOGI-XII 2026/2027"
+        },
+        {
+          "name": "Matematika (TL)",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLScbtVU9xu89mQI9cWQjRLthN_RMtvEYoqQF-E6qpIdGhsh2YQ/viewform?usp=header",
           "status": "terbuka",
           "perlu_password": true,
@@ -39,6 +46,27 @@
     {
       "title": "UH - Susulan - Remidi - Literasi",
       "links": [
+        {
+          "name": "Bahasa Inggris",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSedcCGbjef-Tmz2Io5zLXskuWawcmk2WqEFr574n5A4Hf23ng/viewform?usp=header",
+          "status": "terbuka",
+          "perlu_password": true,
+          "judul": "ASAS-1 BAHASA INGGRIS-XII 2026/2027"
+        },
+        {
+          "name": "Informatika",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSeP3tgXH55S5S1Wm-1pIAet9RTu7Xy7W9XtCPMxcjJ8EiDefw/viewform?usp=header",
+          "status": "terbuka",
+          "perlu_password": true,
+          "judul": "ASAS-1 INFORMATIKA-XII 2026/2027"
+        },
+        {
+          "name": "Antropologi",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLScbtVU9xu89mQI9cWQjRLthN_RMtvEYoqQF-E6qpIdGhsh2YQ/viewform?usp=header",
+          "status": "terbuka",
+          "perlu_password": true,
+          "judul": "ASAS-1 ANTROPOLOGI-XII 2026/2027"
+        },
         {
           "name": "Fisika",
           "url": "https://script.google.com/macros/s/AKfycbzgPxEHs2cSu33ydXTQm0O_eNRPWf72EdEH6PDnsxp3H7zonJvxiaS_ffy9nJlDjfnn0g/exec",
