@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T02:24:14+00:00",
+  "updated": "2026-12-06T02:14:15+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -32,6 +32,20 @@
     {
       "title": "UH - Susulan - Remidi - Literasi",
       "links": [
+        {
+          "name": "Bahasa Inggris",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSc-Pb40YhCu5rVv3juirldvnlqGYXdlXiv9HuNq63wQjfGeBQ/viewform?usp=header",
+          "status": "terbuka",
+          "perlu_password": true,
+          "judul": "ASAS-1 BAHASA INGGRIS-X 2026/2027"
+        },
+        {
+          "name": "Sosiologi",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSdDfJqRgNX15gu6KlFhbIk7yJgWHPan9hNI7nA4DPke07dRsA/viewform?usp=header",
+          "status": "terbuka",
+          "perlu_password": true,
+          "judul": "ASAS-1 SOSIOLOGI-X 2026/2027"
+        },
         {
           "name": "Fisika",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSf5TzArT_b9WN5vK6r6e00eP7DjFqimqSOUlWZLe-40w0bdQQ/viewform?usp=header",
