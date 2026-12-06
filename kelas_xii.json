@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T02:32:30+00:00",
+  "updated": "2026-12-06T02:38:29+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -18,24 +18,24 @@
       "links": [
         {
           "name": "Ekonomi",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLSeP3tgXH55S5S1Wm-1pIAet9RTu7Xy7W9XtCPMxcjJ8EiDefw/viewform?usp=header",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "ASAS-1 INFORMATIKA-XII 2026/2027"
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSchb7vQ4vfL0HZx8H9tYJmdwCOUYB7l71x3OYFaLciaXa18RA/viewform?usp=header",
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         },
         {
           "name": "Bhs. Inggris (TL)",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLScbtVU9xu89mQI9cWQjRLthN_RMtvEYoqQF-E6qpIdGhsh2YQ/viewform?usp=header",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "ASAS-1 ANTROPOLOGI-XII 2026/2027"
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSc9p6MdDZznzbBTjuphBk4JdtotspAzVZG9m8PVS46fgKwSqw/viewform?usp=header",
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         },
         {
           "name": "Matematika (TL)",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLScbtVU9xu89mQI9cWQjRLthN_RMtvEYoqQF-E6qpIdGhsh2YQ/viewform?usp=header",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "ASAS-1 ANTROPOLOGI-XII 2026/2027"
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSdWV8sHm48URY2-QwM91yMrzaZe8JGtXhUyQeLh3SwLwdk3Cg/viewform?usp=header",
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         }
       ]
     },
