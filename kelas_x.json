@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T10:28:32+00:00",
+  "updated": "2026-12-07T10:30:34+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -18,10 +18,10 @@
       "links": [
         {
           "name": "Biologi",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLSdt6bv5hk4xnO3Ukcawox97PYmf0BGXo9qOAWbPIgna6MiUlw/viewform?usp=header",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "ASAS-1 EKONOMI-X 2026/2027"
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSd0pSNG329ZHW9wZsQsGMMDZPjo6YNDFlEggJ2p4jdZYd8G5A/viewform?usp=header",
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         }
       ]
     },
