@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T01:16:27+00:00",
+  "updated": "2026-12-07T02:22:34+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -19,9 +19,9 @@
         {
           "name": "Ekonomi",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSchb7vQ4vfL0HZx8H9tYJmdwCOUYB7l71x3OYFaLciaXa18RA/viewform?usp=header",
-          "status": "ditutup",
-          "perlu_password": null,
-          "judul": ""
+          "status": "terbuka",
+          "perlu_password": true,
+          "judul": "ASAS-1 EKONOMI-XII 2026/2027"
         },
         {
           "name": "Bhs. Inggris (TL)",
