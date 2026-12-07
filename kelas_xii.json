@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T02:22:34+00:00",
+  "updated": "2026-12-07T02:24:34+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -33,9 +33,9 @@
         {
           "name": "Matematika (TL)",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSdWV8sHm48URY2-QwM91yMrzaZe8JGtXhUyQeLh3SwLwdk3Cg/viewform?usp=header",
-          "status": "ditutup",
-          "perlu_password": null,
-          "judul": ""
+          "status": "terbuka",
+          "perlu_password": true,
+          "judul": "ASAS-1 MATEMATIKA TL-XII 2026/2027"
         }
       ]
     },

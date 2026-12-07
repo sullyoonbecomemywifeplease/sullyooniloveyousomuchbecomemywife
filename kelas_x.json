@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T01:22:15+00:00",
+  "updated": "2026-12-07T02:24:18+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -19,9 +19,9 @@
         {
           "name": "Ekonomi",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSdt6bv5hk4xnO3Ukcawox97PYmf0BGXo9qOAWbPIgna6MiUlw/viewform?usp=header",
-          "status": "ditutup",
-          "perlu_password": null,
-          "judul": ""
+          "status": "terbuka",
+          "perlu_password": true,
+          "judul": "ASAS-1 EKONOMI-X 2026/2027"
         }
       ]
     },
