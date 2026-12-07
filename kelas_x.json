@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T00:02:14+00:00",
+  "updated": "2026-12-07T01:18:16+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -70,9 +70,9 @@
         {
           "name": "Bahasa Indonesia",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSfcnu5ZBG5v2cFuod9SjbX_Q7Bb_9CNtRNIpMWfFw-LWSUsgQ/viewform?usp=header",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "ASAS-1 BAHASA INDONESIA-X 2026/2027"
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         },
         {
           "name": "Kimia",
@@ -84,9 +84,9 @@
         {
           "name": "PAK - BP",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLScSvxvJhklyH_CAn5FmUQUcO4hGYnSdwkwutc00CeGBima_bQ/viewform",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "ASAS-1 PAK &amp; BP -X 2026/2027"
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         },
         {
           "name": "Matematika",
