@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T01:18:16+00:00",
+  "updated": "2026-12-07T01:22:15+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -35,16 +35,16 @@
         {
           "name": "Bahasa Inggris",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSc-Pb40YhCu5rVv3juirldvnlqGYXdlXiv9HuNq63wQjfGeBQ/viewform?usp=header",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "ASAS-1 BAHASA INGGRIS-X 2026/2027"
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         },
         {
           "name": "Sosiologi",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSdDfJqRgNX15gu6KlFhbIk7yJgWHPan9hNI7nA4DPke07dRsA/viewform?usp=header",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "ASAS-1 SOSIOLOGI-X 2026/2027"
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         },
         {
           "name": "Fisika",
@@ -63,9 +63,9 @@
         {
           "name": "Bahasa Jepang",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSex14DSbUR1qt9UMggH4SaGpQVAHody5oC2Y5FRZ85GQHIhlQ/viewform?usp=header",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "ASAS-1 BAHASA JEPANG-X 2026/2027"
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         },
         {
           "name": "Bahasa Indonesia",
@@ -77,9 +77,9 @@
         {
           "name": "Kimia",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSdUpG4Q4TBexrxSAq0mfu1t0bzpEpX-MNua4zDApWEZbbeAeQ/viewform?usp=header",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "ASAS-1 KIMIA - X 2026/2027"
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         },
         {
           "name": "PAK - BP",
