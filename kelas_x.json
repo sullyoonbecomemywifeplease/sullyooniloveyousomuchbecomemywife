@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T10:30:34+00:00",
+  "updated": "2026-12-07T23:46:27+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -7,9 +7,9 @@
         {
           "name": "Bahasa Jawa",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSc_GAEL_xag6NMUGtL-3JQLPnDpdOsSjq4k6H97qK8DoSKGlw/viewform?usp=header",
-          "status": "ditutup",
-          "perlu_password": null,
-          "judul": ""
+          "status": "terbuka",
+          "perlu_password": true,
+          "judul": "ASAS-1 BAHASA JAWA-X 2026/2027"
         }
       ]
     },
