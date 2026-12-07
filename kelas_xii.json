@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T01:10:31+00:00",
+  "updated": "2026-12-07T01:16:27+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -49,23 +49,23 @@
         {
           "name": "Bahasa Inggris",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSedcCGbjef-Tmz2Io5zLXskuWawcmk2WqEFr574n5A4Hf23ng/viewform?usp=header",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "ASAS-1 BAHASA INGGRIS-XII 2026/2027"
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         },
         {
           "name": "Informatika",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSeP3tgXH55S5S1Wm-1pIAet9RTu7Xy7W9XtCPMxcjJ8EiDefw/viewform?usp=header",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "ASAS-1 INFORMATIKA-XII 2026/2027"
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         },
         {
           "name": "Antropologi",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLScbtVU9xu89mQI9cWQjRLthN_RMtvEYoqQF-E6qpIdGhsh2YQ/viewform?usp=header",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "ASAS-1 ANTROPOLOGI-XII 2026/2027"
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         },
         {
           "name": "Fisika",
