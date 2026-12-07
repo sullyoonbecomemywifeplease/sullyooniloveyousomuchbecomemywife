@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T01:08:35+00:00",
+  "updated": "2026-12-07T01:10:31+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -77,9 +77,9 @@
         {
           "name": "Geografi",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSc8ex5aU0NmAUmr_GfbCFZY4KSLDjF4h8aCZVRtoUY30eaKRA/viewform?usp=header",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "ASAS-1 GEOGRAFI-XII 2026/2027"
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         },
         {
           "name": "Pendidikan Pancasila",
@@ -112,9 +112,9 @@
         {
           "name": "Sosiologi",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSfk0nJ9v0CVwr38VlqB-dGi_rQBf15PILSPW9luzGNToqfAJw/viewform?usp=header",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "ASAS-1 SOSIOLOGI-XII 2026/2027"
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         },
         {
           "name": "PAK - BP",
