@@ -1,8 +1,50 @@
 {
-  "updated": "2026-12-07T04:56:34+00:00",
+  "updated": "2026-12-07T10:48:34+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
+      "links": [
+        {
+          "name": "Bahasa Jawa",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLScDOi83-RCngD5anFowg4fBtqteD5hznV62wGjaxriPW_EStg/viewform?usp=header",
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
+        }
+      ]
+    },
+    {
+      "title": "Jam ke-2",
+      "links": [
+        {
+          "name": "Biologi",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLScu9zTMikRhfg9gqdHYSR5vzgK0QuImeLz1TvsYw2Yr4fmN7g/viewform?usp=header",
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
+        },
+        {
+          "name": "Sejarah (TL)",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLScndK7l7VrOrrQRA7u0tuPPWDBpmrgEqictqd1gr85oLE_drQ/viewform?usp=header",
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
+        },
+        {
+          "name": "Bahasa Jepang",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSf8DfLiDXVNbQUM_K2H9OewPxj6oCTqEIbcB7KS9bchExUiHQ/viewform?usp=header",
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
+        }
+      ]
+    },
+    {
+      "title": "Jam ke-3",
+      "links": []
+    },
+    {
+      "title": "UH - Susulan - Remidi - Literasi",
       "links": [
         {
           "name": "Sejarah",
@@ -10,12 +52,7 @@
           "status": "terbuka",
           "perlu_password": true,
           "judul": "ASAS-1 SEJARAH-XII 2026/2027"
-        }
-      ]
-    },
-    {
-      "title": "Jam ke-2",
-      "links": [
+        },
         {
           "name": "Ekonomi",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSchb7vQ4vfL0HZx8H9tYJmdwCOUYB7l71x3OYFaLciaXa18RA/viewform?usp=header",
@@ -36,16 +73,7 @@
           "status": "terbuka",
           "perlu_password": true,
           "judul": "ASAS-1 MATEMATIKA TL-XII 2026/2027"
-        }
-      ]
-    },
-    {
-      "title": "Jam ke-3",
-      "links": []
-    },
-    {
-      "title": "UH - Susulan - Remidi - Literasi",
-      "links": [
+        },
         {
           "name": "Bahasa Inggris",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSedcCGbjef-Tmz2Io5zLXskuWawcmk2WqEFr574n5A4Hf23ng/viewform?usp=header",
