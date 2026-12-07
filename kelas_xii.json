@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T02:38:29+00:00",
+  "updated": "2026-12-07T00:08:31+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -7,9 +7,9 @@
         {
           "name": "Sejarah",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSeNK8muDHD0LygqqrPBvnCPz6IZi_C6JfQeo_pgrpgjVojYcg/viewform?usp=header",
-          "status": "ditutup",
-          "perlu_password": null,
-          "judul": ""
+          "status": "terbuka",
+          "perlu_password": true,
+          "judul": "ASAS-1 SEJARAH-XII 2026/2027"
         }
       ]
     },
