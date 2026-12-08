@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T04:44:36+00:00",
+  "updated": "2026-12-08T04:46:42+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -147,9 +147,9 @@
         {
           "name": "PAK - BP",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLScuymeQCSCKVqkJaZxrSh0NsTWTMwPysOopOfPUIJcCpAsrnQ/viewform?usp=header",
-          "status": "ditutup",
-          "perlu_password": null,
-          "judul": ""
+          "status": "terbuka",
+          "perlu_password": true,
+          "judul": "ASAS-1 PAK &amp; BP-XII 2026/2027"
         },
         {
           "name": "Matematika",
