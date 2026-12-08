@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T23:46:27+00:00",
+  "updated": "2026-12-08T02:24:20+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -19,9 +19,9 @@
         {
           "name": "Biologi",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSd0pSNG329ZHW9wZsQsGMMDZPjo6YNDFlEggJ2p4jdZYd8G5A/viewform?usp=header",
-          "status": "ditutup",
-          "perlu_password": null,
-          "judul": ""
+          "status": "terbuka",
+          "perlu_password": true,
+          "judul": "ASAS-1 BIOLOGI-X 2026/2027"
         }
       ]
     },
