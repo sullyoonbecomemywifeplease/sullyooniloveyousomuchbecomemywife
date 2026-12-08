@@ -1,8 +1,20 @@
 {
-  "updated": "2026-12-08T04:46:42+00:00",
+  "updated": "2026-12-08T06:38:34+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
+      "links": []
+    },
+    {
+      "title": "Jam ke-2",
+      "links": []
+    },
+    {
+      "title": "Jam ke-3",
+      "links": []
+    },
+    {
+      "title": "UH - Susulan - Remidi - Literasi",
       "links": [
         {
           "name": "Bahasa Jawa",
@@ -10,12 +22,7 @@
           "status": "terbuka",
           "perlu_password": true,
           "judul": "ASAS-1 BAHASA JAWA-XII 2026/2027"
-        }
-      ]
-    },
-    {
-      "title": "Jam ke-2",
-      "links": [
+        },
         {
           "name": "Biologi",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLScu9zTMikRhfg9gqdHYSR5vzgK0QuImeLz1TvsYw2Yr4fmN7g/viewform?usp=header",
@@ -36,16 +43,7 @@
           "status": "terbuka",
           "perlu_password": true,
           "judul": "ASAS-1 BAHASA JEPANG-XII 2026/2027"
-        }
-      ]
-    },
-    {
-      "title": "Jam ke-3",
-      "links": []
-    },
-    {
-      "title": "UH - Susulan - Remidi - Literasi",
-      "links": [
+        },
         {
           "name": "Sejarah",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSeNK8muDHD0LygqqrPBvnCPz6IZi_C6JfQeo_pgrpgjVojYcg/viewform?usp=header",
