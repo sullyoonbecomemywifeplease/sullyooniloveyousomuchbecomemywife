@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T23:48:32+00:00",
+  "updated": "2026-12-08T02:29:00+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -19,23 +19,23 @@
         {
           "name": "Biologi",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLScu9zTMikRhfg9gqdHYSR5vzgK0QuImeLz1TvsYw2Yr4fmN7g/viewform?usp=header",
-          "status": "ditutup",
-          "perlu_password": null,
-          "judul": ""
+          "status": "terbuka",
+          "perlu_password": true,
+          "judul": "ASAS-1 BIOLOGI-XII 2026/2027"
         },
         {
           "name": "Sejarah (TL)",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLScndK7l7VrOrrQRA7u0tuPPWDBpmrgEqictqd1gr85oLE_drQ/viewform?usp=header",
-          "status": "ditutup",
-          "perlu_password": null,
-          "judul": ""
+          "status": "terbuka",
+          "perlu_password": true,
+          "judul": "ASAS-1 MAPEL-XII 2026/2027"
         },
         {
           "name": "Bahasa Jepang",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSf8DfLiDXVNbQUM_K2H9OewPxj6oCTqEIbcB7KS9bchExUiHQ/viewform?usp=header",
-          "status": "ditutup",
-          "perlu_password": null,
-          "judul": ""
+          "status": "terbuka",
+          "perlu_password": true,
+          "judul": "ASAS-1 BAHASA JEPANG-XII 2026/2027"
         }
       ]
     },
