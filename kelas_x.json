@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T04:10:26+00:00",
+  "updated": "2026-12-09T05:48:20+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -19,9 +19,9 @@
         {
           "name": "Geografi",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSeSOJy6l_nydy3u7-r93Ik0lm-9J_3bOHImgvQT54gCVpfc2w/viewform?usp=header",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "ASAS-1 GEOGRAFI-X 2026/2027"
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         }
       ]
     },
