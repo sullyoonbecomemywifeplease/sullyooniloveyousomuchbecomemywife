@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T04:04:22+00:00",
+  "updated": "2026-12-09T04:10:26+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -105,9 +105,9 @@
         {
           "name": "Kimia",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSdUpG4Q4TBexrxSAq0mfu1t0bzpEpX-MNua4zDApWEZbbeAeQ/viewform?usp=header",
-          "status": "ditutup",
-          "perlu_password": null,
-          "judul": ""
+          "status": "terbuka",
+          "perlu_password": true,
+          "judul": "ASAS-1 KIMIA - X 2026/2027"
         },
         {
           "name": "PAK - BP",
