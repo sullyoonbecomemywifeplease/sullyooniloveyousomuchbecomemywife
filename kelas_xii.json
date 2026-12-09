@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T20:18:35+00:00",
+  "updated": "2026-12-09T00:36:51+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -82,9 +82,9 @@
         {
           "name": "Informatika",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSeP3tgXH55S5S1Wm-1pIAet9RTu7Xy7W9XtCPMxcjJ8EiDefw/viewform?usp=header",
-          "status": "ditutup",
-          "perlu_password": null,
-          "judul": ""
+          "status": "terbuka",
+          "perlu_password": true,
+          "judul": "ASAS-1 INFORMATIKA-XII 2026/2027"
         },
         {
           "name": "Antropologi",
@@ -152,9 +152,9 @@
         {
           "name": "Matematika",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSe0B_XCGfcVXPlZupjdx3oVAd4Bp8-bNDHnUM4Rp83pnOZ8Bg/viewform?usp=header",
-          "status": "ditutup",
-          "perlu_password": null,
-          "judul": ""
+          "status": "terbuka",
+          "perlu_password": true,
+          "judul": "ASAS-1 MATEMATIKA-XII 2026/2027"
         },
         {
           "name": "Latihan ASAS-1 Fisika XII",
