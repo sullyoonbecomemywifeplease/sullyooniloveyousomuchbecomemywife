@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T03:36:35+00:00",
+  "updated": "2026-12-09T05:54:35+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -152,9 +152,9 @@
         {
           "name": "Matematika",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSe0B_XCGfcVXPlZupjdx3oVAd4Bp8-bNDHnUM4Rp83pnOZ8Bg/viewform?usp=header",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "ASAS-1 MATEMATIKA-XII 2026/2027"
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         },
         {
           "name": "Latihan ASAS-1 Fisika XII",
