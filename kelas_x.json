@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T01:44:25+00:00",
+  "updated": "2026-12-10T02:18:20+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -63,9 +63,9 @@
         {
           "name": "Bahasa Inggris",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSc-Pb40YhCu5rVv3juirldvnlqGYXdlXiv9HuNq63wQjfGeBQ/viewform?usp=header",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "ASAS-1 BAHASA INGGRIS-X 2026/2027"
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         },
         {
           "name": "Sosiologi",
@@ -119,9 +119,9 @@
         {
           "name": "Matematika",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSe1iYdcELXMGOe-K-r1UETmk48Bw-UPXbSFUlmsYLWnZRYs4Q/viewform?usp=header",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "ASAS-1 MATEMATIKA-X 2026/2027"
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         },
         {
           "name": "ASH Hakekat Fisika & K3",
