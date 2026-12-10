@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T05:54:35+00:00",
+  "updated": "2026-12-10T01:28:33+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -124,9 +124,9 @@
         {
           "name": "Kimia",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSdMnizxeudCYNaXRixRG5mOupcyugOlX1z_lTzF862eaMflow/viewform?usp=header",
-          "status": "ditutup",
-          "perlu_password": null,
-          "judul": ""
+          "status": "terbuka",
+          "perlu_password": false,
+          "judul": "ASAS-1 KIMIA-XII 2026/2027"
         },
         {
           "name": "Mandarin",
