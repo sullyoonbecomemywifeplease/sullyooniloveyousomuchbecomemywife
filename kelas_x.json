@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T02:18:20+00:00",
+  "updated": "2026-12-10T02:20:27+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -42,16 +42,16 @@
         {
           "name": "Biologi",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSd0pSNG329ZHW9wZsQsGMMDZPjo6YNDFlEggJ2p4jdZYd8G5A/viewform?usp=header",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "ASAS-1 BIOLOGI-X 2026/2027"
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         },
         {
           "name": "Sejarah",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSca5X7OkXlNMzCvIYCyDnFOOVZv3Ul8OuiZhna3PpcpWoiUqA/viewform?usp=header",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "ASAS-1 SEJARAH-X 2026/2027"
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         },
         {
           "name": "Ekonomi",
@@ -70,9 +70,9 @@
         {
           "name": "Sosiologi",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSdDfJqRgNX15gu6KlFhbIk7yJgWHPan9hNI7nA4DPke07dRsA/viewform?usp=header",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "ASAS-1 SOSIOLOGI-X 2026/2027"
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         },
         {
           "name": "Fisika",
@@ -98,9 +98,9 @@
         {
           "name": "Bahasa Indonesia",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSfcnu5ZBG5v2cFuod9SjbX_Q7Bb_9CNtRNIpMWfFw-LWSUsgQ/viewform?usp=header",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "ASAS-1 BAHASA INDONESIA-X 2026/2027"
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         },
         {
           "name": "Kimia",
