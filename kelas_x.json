@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T01:04:24+00:00",
+  "updated": "2026-12-11T01:16:20+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -63,9 +63,9 @@
         {
           "name": "Bahasa Inggris",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSc-Pb40YhCu5rVv3juirldvnlqGYXdlXiv9HuNq63wQjfGeBQ/viewform?usp=header",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "ASAS-1 BAHASA INGGRIS-X 2026/2027"
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         },
         {
           "name": "Sosiologi",
@@ -77,9 +77,9 @@
         {
           "name": "Fisika",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSf5TzArT_b9WN5vK6r6e00eP7DjFqimqSOUlWZLe-40w0bdQQ/viewform?usp=header",
-          "status": "ditutup",
-          "perlu_password": null,
-          "judul": ""
+          "status": "terbuka",
+          "perlu_password": true,
+          "judul": "ASAS-1 FISIKA-X 2026/2027"
         },
         {
           "name": "Pendidikan Pancasila",
