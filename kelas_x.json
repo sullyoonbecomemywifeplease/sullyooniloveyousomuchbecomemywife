@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T01:16:20+00:00",
+  "updated": "2026-12-14T16:14:26+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -8,8 +8,8 @@
           "name": "Informatika",
           "url": "https://script.google.com/macros/s/AKfycby-HqvRQTzXUkhmzxA8-RDMfDaV6BHUBzSTDHsmrsfJadt9DDI_0X7cDiBUF3Y1002jVQ/exec",
           "status": "terbuka",
-          "perlu_password": true,
-          "judul": "Ujian Online"
+          "perlu_password": false,
+          "judul": "Salah"
         }
       ]
     },
