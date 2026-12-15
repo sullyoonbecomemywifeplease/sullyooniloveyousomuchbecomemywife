@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T16:16:19+00:00",
+  "updated": "2026-12-15T02:40:28+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -91,9 +91,9 @@
         {
           "name": "Bahasa Jepang",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSex14DSbUR1qt9UMggH4SaGpQVAHody5oC2Y5FRZ85GQHIhlQ/viewform?usp=header",
-          "status": "ditutup",
-          "perlu_password": null,
-          "judul": ""
+          "status": "terbuka",
+          "perlu_password": true,
+          "judul": "ASAS-1 BAHASA JEPANG-X 2026/2027"
         },
         {
           "name": "Bahasa Indonesia",
