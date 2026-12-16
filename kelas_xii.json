@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T06:00:34+00:00",
+  "updated": "2026-12-16T06:58:24+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -17,42 +17,42 @@
       "title": "UH - Susulan - Remidi - Literasi",
       "links": [
         {
-          "name": "Perbaikan Listrik Statis",
+          "name": "(1) Perbaikan Listrik Statis",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSdjuSJJbtRl_b0mxGBtRhQerp3IiJ3gDy-qimSeWEKb1LL18g/viewform?usp=header",
           "status": "terbuka",
           "perlu_password": true,
           "judul": "Perbaikan UH Fisika Listrik Statis"
         },
         {
-          "name": "Perbaikan Listrik Arus Searah",
+          "name": "(2) Perbaikan Listrik Arus Searah",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSdBHFNYh2iMi3qQhDO5LS7ltQe_soXQqAtsc1UXaY3fOCqMgw/viewform?usp=header",
           "status": "terbuka",
           "perlu_password": true,
           "judul": "Perbaikan UH Listrik Arus Searah"
         },
         {
-          "name": "Perbaikan Medan Magnet (Elektomagnet)",
+          "name": "(3) Perbaikan Medan Magnet (Elektomagnet)",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSd2zM4iFwVGiCUbmVmTMBOtuYxjbv0XAFwJR64omV6RZoNjPw/viewform?usp=header",
           "status": "terbuka",
           "perlu_password": true,
           "judul": "Perbaikan UH Elektromagnet"
         },
         {
-          "name": "Perbaikan Induksi Elektromagnet",
+          "name": "(4) Perbaikan Induksi Elektromagnet",
           "url": "https://script.google.com/macros/s/AKfycbyZ4TThVXgn8p8BQoEaqt1P0ObZDjTLXdpwygAtX3UHqywIiWs636Akq4G9MG91LII/exec",
           "status": "terbuka",
           "perlu_password": true,
           "judul": "Ujian Online"
         },
         {
-          "name": "Perbaikan Listrik Bolak Balik",
+          "name": "(5) Perbaikan Listrik Bolak Balik",
           "url": "https://script.google.com/macros/s/AKfycbwm7k2Vk6qxXRlwSBdfEBiSbYRqYNtHSKfqjPk8yJPBqbugpeyDRgdTNyLPRf8p6s21/exec",
           "status": "terbuka",
           "perlu_password": true,
           "judul": "Ujian Online"
         },
         {
-          "name": "Perbaikan ASTS-1 Fisika",
+          "name": "(6) Perbaikan ASTS-1 Fisika",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSfG5-bMddWFfFTSBerqiriH7gCqrm2XyQBQRR-8d_vZ4D2dJA/viewform?usp=header",
           "status": "terbuka",
           "perlu_password": true,
