@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T05:54:22+00:00",
+  "updated": "2026-12-16T05:56:22+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -31,11 +31,11 @@
           "judul": ""
         },
         {
-          "name": "Perbaikan Medan Magnet",
-          "url": "https://script.google.com/macros/s/AKfycbwoBTU8iWIrUNUKM5Xt0NlBceE2yzg6_p_UYcs--JFwugDT62H2Z7uRT4Vf2gka53OK/exec",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "Ujian Online"
+          "name": "Perbaikan Medan Magnet (Elektomagnet)",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSd2zM4iFwVGiCUbmVmTMBOtuYxjbv0XAFwJR64omV6RZoNjPw/viewform?usp=header",
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
         },
         {
           "name": "Perbaikan Induksi Elektromagnet",
