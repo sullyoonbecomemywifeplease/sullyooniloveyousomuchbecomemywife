@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T05:38:21+00:00",
+  "updated": "2026-12-16T05:54:22+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -17,28 +17,42 @@
       "title": "UH - Susulan - Remidi - Literasi",
       "links": [
         {
-          "name": "Latihan ASAS-1 Fisika XII",
+          "name": "Perbaikan Listrik Statis",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSdjuSJJbtRl_b0mxGBtRhQerp3IiJ3gDy-qimSeWEKb1LL18g/viewform?usp=header",
+          "status": "terbuka",
+          "perlu_password": true,
+          "judul": "Perbaikan UH Fisika Listrik Statis"
+        },
+        {
+          "name": "Perbaikan Listrik Arus Searah",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSdBHFNYh2iMi3qQhDO5LS7ltQe_soXQqAtsc1UXaY3fOCqMgw/viewform?usp=header",
+          "status": "ditutup",
+          "perlu_password": null,
+          "judul": ""
+        },
+        {
+          "name": "Perbaikan Medan Magnet",
           "url": "https://script.google.com/macros/s/AKfycbwoBTU8iWIrUNUKM5Xt0NlBceE2yzg6_p_UYcs--JFwugDT62H2Z7uRT4Vf2gka53OK/exec",
           "status": "terbuka",
           "perlu_password": true,
           "judul": "Ujian Online"
         },
         {
-          "name": "UH Listrik Bolak Balik",
-          "url": "https://script.google.com/macros/s/AKfycbwm7k2Vk6qxXRlwSBdfEBiSbYRqYNtHSKfqjPk8yJPBqbugpeyDRgdTNyLPRf8p6s21/exec",
-          "status": "terbuka",
-          "perlu_password": true,
-          "judul": "Ujian Online"
-        },
-        {
-          "name": "UH Induksi Elektromagnet",
+          "name": "Perbaikan Induksi Elektromagnet",
           "url": "https://script.google.com/macros/s/AKfycbyZ4TThVXgn8p8BQoEaqt1P0ObZDjTLXdpwygAtX3UHqywIiWs636Akq4G9MG91LII/exec",
           "status": "terbuka",
           "perlu_password": true,
           "judul": "Ujian Online"
         },
         {
-          "name": "Susulan ASTS-1 Fisika",
+          "name": "Perbaikan Listrik Bolak Balik",
+          "url": "https://script.google.com/macros/s/AKfycbwm7k2Vk6qxXRlwSBdfEBiSbYRqYNtHSKfqjPk8yJPBqbugpeyDRgdTNyLPRf8p6s21/exec",
+          "status": "terbuka",
+          "perlu_password": true,
+          "judul": "Ujian Online"
+        },
+        {
+          "name": "Perbaikan ASTS-1 Fisika",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSfG5-bMddWFfFTSBerqiriH7gCqrm2XyQBQRR-8d_vZ4D2dJA/viewform?usp=header",
           "status": "terbuka",
           "perlu_password": true,
