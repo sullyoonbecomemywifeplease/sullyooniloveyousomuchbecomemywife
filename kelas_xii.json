@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T06:58:24+00:00",
+  "updated": "2026-12-16T07:00:37+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -52,11 +52,11 @@
           "judul": "Ujian Online"
         },
         {
-          "name": "(6) Perbaikan ASTS-1 Fisika",
-          "url": "https://docs.google.com/forms/d/e/1FAIpQLSfG5-bMddWFfFTSBerqiriH7gCqrm2XyQBQRR-8d_vZ4D2dJA/viewform?usp=header",
+          "name": "(6) Perbaikan ASAS-1 Fisika",
+          "url": "https://script.google.com/macros/s/AKfycbzgPxEHs2cSu33ydXTQm0O_eNRPWf72EdEH6PDnsxp3H7zonJvxiaS_ffy9nJlDjfnn0g/exec",
           "status": "terbuka",
           "perlu_password": true,
-          "judul": "PERBAIKAN ASTS-1 FISIKA-XII 2026/2027"
+          "judul": "Ujian Online"
         },
         {
           "name": "Paket C",
