@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T12:54:21+00:00",
+  "updated": "2026-12-16T13:00:44+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -39,10 +39,10 @@
         },
         {
           "name": "(4) Perbaikan Induksi Elektromagnet",
-          "url": "https://script.google.com/macros/s/AKfycbyZ4TThVXgn8p8BQoEaqt1P0ObZDjTLXdpwygAtX3UHqywIiWs636Akq4G9MG91LII/exec",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSea-MeFCupk1vQTA2Fb7CiXzhXmvbMrSMFFVo8aDOr7pKXqkQ/viewform?usp=header",
           "status": "terbuka",
           "perlu_password": true,
-          "judul": "Ujian Online"
+          "judul": "Perbaikan UH Induksi Elektromagnet"
         },
         {
           "name": "(5) Perbaikan Listrik Bolak Balik",
