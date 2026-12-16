@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T05:58:21+00:00",
+  "updated": "2026-12-16T06:00:34+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -33,9 +33,9 @@
         {
           "name": "Perbaikan Medan Magnet (Elektomagnet)",
           "url": "https://docs.google.com/forms/d/e/1FAIpQLSd2zM4iFwVGiCUbmVmTMBOtuYxjbv0XAFwJR64omV6RZoNjPw/viewform?usp=header",
-          "status": "ditutup",
-          "perlu_password": null,
-          "judul": ""
+          "status": "terbuka",
+          "perlu_password": true,
+          "judul": "Perbaikan UH Elektromagnet"
         },
         {
           "name": "Perbaikan Induksi Elektromagnet",
