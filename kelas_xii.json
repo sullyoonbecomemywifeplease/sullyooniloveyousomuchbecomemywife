@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T07:00:37+00:00",
+  "updated": "2026-12-16T12:54:21+00:00",
   "sections": [
     {
       "title": "Jam ke-1",
@@ -46,10 +46,10 @@
         },
         {
           "name": "(5) Perbaikan Listrik Bolak Balik",
-          "url": "https://script.google.com/macros/s/AKfycbwm7k2Vk6qxXRlwSBdfEBiSbYRqYNtHSKfqjPk8yJPBqbugpeyDRgdTNyLPRf8p6s21/exec",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSeiEzQGSoL9XSVtG2mwa18P7vlJ79yVG_A2_6X4q2yhqJLVlw/viewform?usp=header",
           "status": "terbuka",
           "perlu_password": true,
-          "judul": "Ujian Online"
+          "judul": "Perbaikan UH Fisika Listrik Bolak-Balik"
         },
         {
           "name": "(6) Perbaikan ASAS-1 Fisika",
